@@ -1,0 +1,41 @@
+{
+  "_nota": "Copia questo file in content/private/trip-private.json e compilalo. content/private/ è in .gitignore e non viene mai versionato.",
+  "travelers": [
+    {
+      "id": "esempio",
+      "nome": "Nome",
+      "cognome": "Cognome",
+      "telefono": "+39 000 0000000",
+      "passaporto": {
+        "numero": "XX0000000",
+        "scadenza": "2030-01-01",
+        "fotoFile": "esempio.jpg"
+      },
+      "esta": { "stato": "da_richiedere", "numero": null },
+      "note": null
+    }
+  ],
+  "voli": {
+    "compagnia": "Delta",
+    "codicePrenotazione": "XXXXXX",
+    "passeggeriSullaPrenotazione": ["Nome Cognome"],
+    "tariffaPerPersona": "€0,00"
+  },
+  "noleggioAuto": {
+    "societa": null,
+    "telefono": null,
+    "ritiro": { "luogo": "SJO", "data": "2026-12-26" },
+    "riconsegna": { "luogo": "SJO", "data": "2027-01-09", "ora": "11:00" },
+    "numeroContratto": null,
+    "assicurazione": { "compagnia": null, "numeroPolizza": null, "copertura": null },
+    "note": "4x4 consigliato"
+  },
+  "assicurazioneViaggio": {
+    "compagnia": null,
+    "numeroPolizza": null,
+    "telefonoCentraleOperativa": null,
+    "copertura": null,
+    "validaDal": "2026-12-26",
+    "validaAl": "2027-01-10"
+  }
+}

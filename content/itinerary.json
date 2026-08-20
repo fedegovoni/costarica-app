@@ -1,0 +1,1342 @@
+{
+  "trip": {
+    "id": "costa-rica-2026",
+    "titolo": "Costa Rica 2026 / 27",
+    "dataInizio": "2026-12-26",
+    "dataFine": "2027-01-10",
+    "fusoOrario": "America/Costa_Rica",
+    "partecipanti": [
+      "Nicola Balboni",
+      "Federico Govoni",
+      "Valeria Bretta",
+      "Giulia Sambri"
+    ],
+    "fonte": {
+      "nome": "Pagina Notion “Costa Rica”",
+      "url": "https://app.notion.com/p/37857bd2e45380449a44db353371b359",
+      "raccoltoIl": "2026-08-20"
+    }
+  },
+  "places": [
+    {
+      "id": "sjo-alajuela",
+      "nome": "San José / Alajuela (aeroporto SJO)",
+      "regione": "Centro",
+      "coordinate": {
+        "lat": 10.0162,
+        "lng": -84.2116
+      },
+      "coordinateApprossimate": true,
+      "descrizione": "Zona dell'aeroporto internazionale Juan Santamaría: base per la prima e l'ultima notte.",
+      "infoUtili": [
+        {
+          "testo": "L'aeroporto è a circa 20 minuti da Alajuela e 45 minuti dal centro di San José.",
+          "fonte": {
+            "nome": "Pagina Notion “Costa Rica”",
+            "url": "https://app.notion.com/p/37857bd2e45380449a44db353371b359",
+            "raccoltoIl": "2026-08-20"
+          }
+        }
+      ],
+      "luoghiDiInteresse": [
+        {
+          "nome": "Teatro Nacional (San José)"
+        },
+        {
+          "nome": "Mercado Central (San José)"
+        }
+      ]
+    },
+    {
+      "id": "dominical-uvita",
+      "nome": "Dominical / Uvita",
+      "regione": "Centro-Sud, Costa Pacifica",
+      "coordinate": {
+        "lat": 9.2533,
+        "lng": -83.8608
+      },
+      "coordinateApprossimate": true,
+      "descrizione": "Costa del Pacifico sud, spiagge da surf e Parco Marino Ballena.",
+      "infoUtili": [
+        {
+          "testo": "La “coda di balena” di sabbia del Parco Marino Ballena emerge con la bassa marea: controllare le tabelle di marea del giorno.",
+          "fonte": {
+            "nome": "Pagina Notion “Costa Rica”",
+            "url": "https://app.notion.com/p/37857bd2e45380449a44db353371b359",
+            "raccoltoIl": "2026-08-20"
+          }
+        }
+      ],
+      "luoghiDiInteresse": [
+        {
+          "nome": "Parque Nacional Marino Ballena"
+        },
+        {
+          "nome": "Playa Dominical"
+        },
+        {
+          "nome": "Cascata Nauyaca",
+          "note": "Opzionale, non in itinerario"
+        }
+      ]
+    },
+    {
+      "id": "manuel-antonio",
+      "nome": "Parque Nacional Manuel Antonio",
+      "regione": "Centro-Sud, Costa Pacifica",
+      "coordinate": {
+        "lat": 9.39,
+        "lng": -84.14
+      },
+      "coordinateApprossimate": true,
+      "descrizione": "Il parco nazionale più visitato del paese: fauna abbondante e spiagge bianche.",
+      "infoUtili": [
+        {
+          "testo": "Ingresso da prenotare online in anticipo sul sistema SINAC; conviene arrivare all'apertura.",
+          "fonte": {
+            "nome": "Pagina Notion “Costa Rica”",
+            "url": "https://app.notion.com/p/37857bd2e45380449a44db353371b359",
+            "raccoltoIl": "2026-08-20"
+          }
+        }
+      ],
+      "luoghiDiInteresse": [
+        {
+          "nome": "Playa Manuel Antonio"
+        },
+        {
+          "nome": "Sendero Perezoso"
+        }
+      ]
+    },
+    {
+      "id": "puntarenas",
+      "nome": "Puntarenas (traghetto)",
+      "regione": "Centro, Costa Pacifica",
+      "coordinate": {
+        "lat": 9.9763,
+        "lng": -84.8384
+      },
+      "coordinateApprossimate": true,
+      "descrizione": "Porto di partenza del traghetto per Paquera attraverso il Golfo di Nicoya.",
+      "infoUtili": [],
+      "luoghiDiInteresse": []
+    },
+    {
+      "id": "paquera",
+      "nome": "Paquera",
+      "regione": "Nicoya, Costa Pacifica",
+      "coordinate": {
+        "lat": 9.8215,
+        "lng": -84.9375
+      },
+      "coordinateApprossimate": true,
+      "descrizione": "Approdo del traghetto sulla penisola di Nicoya.",
+      "infoUtili": [
+        {
+          "testo": "Bioluminescenza notturna segnalata nella zona.",
+          "fonte": {
+            "nome": "Pagina Notion “Costa Rica”",
+            "url": "https://app.notion.com/p/37857bd2e45380449a44db353371b359",
+            "raccoltoIl": "2026-08-20"
+          }
+        }
+      ],
+      "luoghiDiInteresse": []
+    },
+    {
+      "id": "refugio-curu",
+      "nome": "Refugio Nacional de Vida Silvestre Curú",
+      "regione": "Nicoya, Costa Pacifica",
+      "coordinate": {
+        "lat": 9.79,
+        "lng": -84.93
+      },
+      "coordinateApprossimate": true,
+      "descrizione": "Riserva privata sul Golfo di Nicoya, punto di partenza per Isla Tortuga.",
+      "infoUtili": [
+        {
+          "testo": "Ingresso indicato a $18 a persona.",
+          "fonte": {
+            "nome": "Pagina Notion “Costa Rica”",
+            "url": "https://app.notion.com/p/37857bd2e45380449a44db353371b359",
+            "raccoltoIl": "2026-08-20"
+          }
+        }
+      ],
+      "luoghiDiInteresse": [
+        {
+          "nome": "Isla Tortuga"
+        }
+      ]
+    },
+    {
+      "id": "isla-tortuga",
+      "nome": "Isla Tortuga",
+      "regione": "Centro, Costa Pacifica",
+      "coordinate": {
+        "lat": 9.7667,
+        "lng": -84.8917
+      },
+      "coordinateApprossimate": true,
+      "descrizione": "Isola nel Golfo di Nicoya: snorkeling e spiaggia.",
+      "infoUtili": [],
+      "luoghiDiInteresse": []
+    },
+    {
+      "id": "la-fortuna",
+      "nome": "La Fortuna / Arenal",
+      "regione": "Centro-Nord",
+      "coordinate": {
+        "lat": 10.4678,
+        "lng": -84.6427
+      },
+      "coordinateApprossimate": true,
+      "descrizione": "Cittadina ai piedi del Vulcano Arenal, base per terme, cascate e ponti sospesi.",
+      "infoUtili": [
+        {
+          "testo": "Le mattine possono essere fresche: serve uno strato caldo.",
+          "fonte": {
+            "nome": "Pagina Notion “Costa Rica”",
+            "url": "https://app.notion.com/p/37857bd2e45380449a44db353371b359",
+            "raccoltoIl": "2026-08-20"
+          }
+        }
+      ],
+      "luoghiDiInteresse": [
+        {
+          "nome": "Vulcano Arenal"
+        },
+        {
+          "nome": "Riserva El Silencio"
+        },
+        {
+          "nome": "Mistico Hanging Bridges",
+          "note": "Prenotare direttamente sul sito Mistico; chiedere della guida Raul Jose"
+        }
+      ]
+    },
+    {
+      "id": "bajos-del-toro",
+      "nome": "Bajos del Toro",
+      "regione": "Centro-Nord, Centro",
+      "coordinate": {
+        "lat": 10.195,
+        "lng": -84.29
+      },
+      "coordinateApprossimate": true,
+      "descrizione": "Valle di cascate e canyon tra Poasito e Sarchí.",
+      "infoUtili": [],
+      "luoghiDiInteresse": [
+        {
+          "nome": "Poza Azul"
+        },
+        {
+          "nome": "Catarata Vuelta al Cañón"
+        }
+      ]
+    },
+    {
+      "id": "recreo-verde",
+      "nome": "Recreo Verde — Marsella (Venecia, San Carlos)",
+      "regione": "Centro-Nord",
+      "coordinate": {
+        "lat": 10.3122,
+        "lng": -84.286
+      },
+      "coordinateApprossimate": true,
+      "descrizione": "Struttura con terme naturali sul fiume, base per il Capodanno.",
+      "infoUtili": [],
+      "luoghiDiInteresse": []
+    },
+    {
+      "id": "puerto-viejo",
+      "nome": "Puerto Viejo de Talamanca",
+      "regione": "Sud, Costa Caraibica",
+      "coordinate": {
+        "lat": 9.6564,
+        "lng": -82.755
+      },
+      "coordinateApprossimate": true,
+      "descrizione": "Costa caraibica: atmosfera afro-caraibica, mercatini e musica.",
+      "infoUtili": [
+        {
+          "testo": "Sulla costa caraibica sono possibili piogge anche in stagione secca; repellente con DEET indispensabile.",
+          "fonte": {
+            "nome": "Pagina Notion “Costa Rica”",
+            "url": "https://app.notion.com/p/37857bd2e45380449a44db353371b359",
+            "raccoltoIl": "2026-08-20"
+          }
+        }
+      ],
+      "luoghiDiInteresse": []
+    },
+    {
+      "id": "cahuita",
+      "nome": "Parque Nacional Cahuita",
+      "regione": "Sud, Costa Caraibica",
+      "coordinate": {
+        "lat": 9.74,
+        "lng": -82.83
+      },
+      "coordinateApprossimate": true,
+      "descrizione": "Sentiero costiero con barriera corallina e fauna (scimmie, bradipi, procioni).",
+      "infoUtili": [],
+      "luoghiDiInteresse": []
+    },
+    {
+      "id": "turrialba",
+      "nome": "Turrialba",
+      "regione": "Centro-Est",
+      "coordinate": {
+        "lat": 9.9033,
+        "lng": -83.6833
+      },
+      "coordinateApprossimate": true,
+      "descrizione": "Cittadina ai piedi del Vulcano Turrialba.",
+      "infoUtili": [],
+      "luoghiDiInteresse": [
+        {
+          "nome": "Vulcano Turrialba",
+          "note": "Ingresso al parco entro le 10:00"
+        }
+      ]
+    },
+    {
+      "id": "cartago",
+      "nome": "Cartago",
+      "regione": "Centro",
+      "coordinate": {
+        "lat": 9.8644,
+        "lng": -83.9194
+      },
+      "coordinateApprossimate": true,
+      "descrizione": "Antica capitale, ai piedi del Vulcano Irazú.",
+      "infoUtili": [],
+      "luoghiDiInteresse": [
+        {
+          "nome": "Basílica de Nuestra Señora de los Ángeles"
+        }
+      ]
+    },
+    {
+      "id": "irazu-orosi",
+      "nome": "Vulcano Irazú e Valle de Orosi",
+      "regione": "Centro",
+      "coordinate": {
+        "lat": 9.9792,
+        "lng": -83.8514
+      },
+      "coordinateApprossimate": true,
+      "descrizione": "Il vulcano più alto del paese (3.432 m) e la valle di Orosi con terme e giardini.",
+      "infoUtili": [],
+      "luoghiDiInteresse": [
+        {
+          "nome": "Cratere principale dell'Irazú"
+        },
+        {
+          "nome": "Giardino Botanico Lankester"
+        },
+        {
+          "nome": "Rovine di Ujarrás"
+        },
+        {
+          "nome": "Mirador de Orosi"
+        }
+      ]
+    },
+    {
+      "id": "monteverde",
+      "nome": "Monteverde / Santa Elena",
+      "regione": "Centro, Ovest",
+      "coordinate": {
+        "lat": 10.3181,
+        "lng": -84.825
+      },
+      "coordinateApprossimate": true,
+      "descrizione": "Foresta nuvolosa: ponti sospesi, zip-line e avvistamento del quetzal.",
+      "infoUtili": [],
+      "luoghiDiInteresse": [
+        {
+          "nome": "Reserva Biológica Bosque Nuboso Monteverde"
+        },
+        {
+          "nome": "Selvatura / Sky Walk"
+        }
+      ]
+    },
+    {
+      "id": "terraba",
+      "nome": "Térraba",
+      "regione": "Sud, Ovest",
+      "coordinate": {
+        "lat": 9.047,
+        "lng": -83.276
+      },
+      "coordinateApprossimate": true,
+      "descrizione": "Territorio indigeno Bróran: Fiesta de los Diablitos tra dicembre e gennaio, tour del cacao.",
+      "infoUtili": [
+        {
+          "testo": "Contatto suggerito: Jeffrey Villanueva.",
+          "fonte": {
+            "nome": "Pagina Notion “Costa Rica”",
+            "url": "https://app.notion.com/p/37857bd2e45380449a44db353371b359",
+            "raccoltoIl": "2026-08-20"
+          }
+        }
+      ],
+      "luoghiDiInteresse": []
+    }
+  ],
+  "contacts": [
+    {
+      "id": "emg-911",
+      "nome": "Emergenze (unico)",
+      "ruolo": "emergenza",
+      "telefono": "911",
+      "note": "Numero unico gratuito, valido in tutto il Costa Rica"
+    },
+    {
+      "id": "emg-cruz-roja",
+      "nome": "Cruz Roja (ambulanza)",
+      "ruolo": "emergenza",
+      "telefono": "128"
+    },
+    {
+      "id": "emg-bomberos",
+      "nome": "Bomberos (vigili del fuoco e soccorso)",
+      "ruolo": "emergenza",
+      "telefono": "118"
+    },
+    {
+      "id": "emg-policia",
+      "nome": "Policía (polizia)",
+      "ruolo": "emergenza",
+      "telefono": "117"
+    },
+    {
+      "id": "emg-transito",
+      "nome": "Policía de Tránsito (incidenti stradali)",
+      "ruolo": "emergenza",
+      "telefono": "+506 2222 9330",
+      "note": "In caso di incidente con auto a noleggio: chiamare Tránsito e non spostare i veicoli"
+    },
+    {
+      "id": "emg-policia-turistica",
+      "nome": "Policía Turística (San José)",
+      "ruolo": "emergenza",
+      "telefono": "+506 2258 1008",
+      "note": "policia_turistica@msp.go.cr"
+    },
+    {
+      "id": "amb-italia-emergenza",
+      "nome": "Ambasciata d'Italia — emergenza 24/7",
+      "ruolo": "consolato",
+      "telefono": "+506 8828 6286",
+      "note": "Fuori orario d'ufficio, solo situazioni gravi (incidenti, arresti, problemi medici)"
+    },
+    {
+      "id": "amb-italia",
+      "nome": "Ambasciata d'Italia a San José",
+      "ruolo": "consolato",
+      "telefono": "+506 2224 6574",
+      "note": "ambasciata.sanjose@esteri.it — 5ª Entrada del Barrio Los Yoses, San Pedro de Montes de Oca"
+    },
+    {
+      "id": "guida-manuel-antonio",
+      "nome": "Alonso Hernandez",
+      "ruolo": "guida",
+      "telefono": "+506 8363 8943",
+      "note": "Guida per il Parco Manuel Antonio (WhatsApp)"
+    },
+    {
+      "id": "guida-terraba",
+      "nome": "Jeffrey Villanueva",
+      "ruolo": "guida",
+      "telefono": "",
+      "url": "https://www.facebook.com/share/1Aye6nYhyF/",
+      "note": "Riferimento per Fiesta de los Diablitos e tour del cacao a Térraba — da contattare"
+    },
+    {
+      "id": "guida-arenal-mistico",
+      "nome": "Mistico Hanging Bridges — guida Raul Jose",
+      "ruolo": "guida",
+      "telefono": "",
+      "note": "Prenotare direttamente sul sito Mistico; chiedere di Raul Jose"
+    }
+  ],
+  "lodgings": [
+    {
+      "id": "lod-sjo-1",
+      "nome": "Alloggio zona aeroporto SJO / Alajuela",
+      "placeId": "sjo-alajuela",
+      "indirizzo": null,
+      "statoPrenotazione": "da_prenotare",
+      "riferimentoPrenotazione": null,
+      "contattoIds": [],
+      "note": "Notte del 26/12"
+    },
+    {
+      "id": "lod-dominical",
+      "nome": "Alloggio zona Dominical / Uvita",
+      "placeId": "dominical-uvita",
+      "indirizzo": null,
+      "statoPrenotazione": "da_prenotare",
+      "riferimentoPrenotazione": null,
+      "contattoIds": [],
+      "note": "Notti 26–27/12 secondo il piano Notion"
+    },
+    {
+      "id": "lod-paquera",
+      "nome": "Alloggio zona Paquera",
+      "placeId": "paquera",
+      "indirizzo": null,
+      "statoPrenotazione": "da_prenotare",
+      "riferimentoPrenotazione": null,
+      "contattoIds": [],
+      "note": "Notte del 28/12"
+    },
+    {
+      "id": "lod-curu",
+      "nome": "Refugio Curú",
+      "placeId": "refugio-curu",
+      "indirizzo": null,
+      "statoPrenotazione": "da_prenotare",
+      "riferimentoPrenotazione": null,
+      "contattoIds": [],
+      "note": "Notte del 29/12"
+    },
+    {
+      "id": "lod-fortuna",
+      "nome": "Alloggio a La Fortuna",
+      "placeId": "la-fortuna",
+      "indirizzo": null,
+      "statoPrenotazione": "da_prenotare",
+      "riferimentoPrenotazione": null,
+      "contattoIds": [],
+      "note": "Notte del 30/12"
+    },
+    {
+      "id": "lod-recreo-verde",
+      "nome": "Recreo Verde — Marsella",
+      "placeId": "recreo-verde",
+      "indirizzo": null,
+      "statoPrenotazione": "da_prenotare",
+      "riferimentoPrenotazione": null,
+      "contattoIds": [],
+      "note": "Notti 31/12 e 01/01, Capodanno"
+    },
+    {
+      "id": "lod-puerto-viejo",
+      "nome": "Alloggio a Puerto Viejo",
+      "placeId": "puerto-viejo",
+      "indirizzo": null,
+      "statoPrenotazione": "da_prenotare",
+      "riferimentoPrenotazione": null,
+      "contattoIds": [],
+      "note": "Notti 02–03/01"
+    },
+    {
+      "id": "lod-turrialba",
+      "nome": "Alloggio zona Turrialba",
+      "placeId": "turrialba",
+      "indirizzo": null,
+      "statoPrenotazione": "da_prenotare",
+      "riferimentoPrenotazione": null,
+      "contattoIds": [],
+      "note": "Notte del 03/01"
+    },
+    {
+      "id": "lod-cartago",
+      "nome": "Alloggio a Cartago",
+      "placeId": "cartago",
+      "indirizzo": null,
+      "statoPrenotazione": "da_prenotare",
+      "riferimentoPrenotazione": null,
+      "contattoIds": [],
+      "note": "Notte del 04/01"
+    },
+    {
+      "id": "lod-orosi",
+      "nome": "Alloggio Valle de Orosi",
+      "placeId": "irazu-orosi",
+      "indirizzo": null,
+      "statoPrenotazione": "proposta",
+      "riferimentoPrenotazione": null,
+      "contattoIds": [],
+      "note": "Estensione proposta — notte del 05/01"
+    },
+    {
+      "id": "lod-monteverde",
+      "nome": "Alloggio a Monteverde / Santa Elena",
+      "placeId": "monteverde",
+      "indirizzo": null,
+      "statoPrenotazione": "proposta",
+      "riferimentoPrenotazione": null,
+      "contattoIds": [],
+      "note": "Estensione proposta — notti 06–07/01"
+    },
+    {
+      "id": "lod-sjo-2",
+      "nome": "Alloggio zona aeroporto SJO / Alajuela",
+      "placeId": "sjo-alajuela",
+      "indirizzo": null,
+      "statoPrenotazione": "proposta",
+      "riferimentoPrenotazione": null,
+      "contattoIds": [],
+      "note": "Estensione proposta — notte dell'08/01"
+    }
+  ],
+  "days": [
+    {
+      "data": "2026-12-26",
+      "titolo": "Partenza e arrivo a San José",
+      "stato": "confermato",
+      "placeIds": [
+        "sjo-alajuela"
+      ],
+      "lodgingId": "lod-sjo-1",
+      "contattoIds": [],
+      "note": "Giornata di solo trasferimento: tre voli e tre fusi orari. Gli orari dei voli sono nell'ora locale di ciascun aeroporto.",
+      "activities": [
+        {
+          "id": "d1-a1",
+          "oraInizio": "06:05",
+          "oraFine": "07:55",
+          "titolo": "Volo BLQ → CDG — Delta 8473 (operato da Air France)",
+          "tipo": "volo",
+          "placeId": null,
+          "note": "Orari in ora locale italiana/francese (CET)",
+          "statoPrenotazione": "confermato",
+          "riferimentoPrenotazione": "GKXCC4"
+        },
+        {
+          "id": "d1-a2",
+          "oraInizio": "09:30",
+          "oraFine": "13:34",
+          "titolo": "Volo CDG → ATL — Delta 83",
+          "tipo": "volo",
+          "placeId": null,
+          "note": "Partenza CET, arrivo ora locale di Atlanta (EST). Transito USA: ESTA obbligatorio.",
+          "statoPrenotazione": "confermato",
+          "riferimentoPrenotazione": "GKXCC4"
+        },
+        {
+          "id": "d1-a3",
+          "oraInizio": "19:17",
+          "oraFine": "22:15",
+          "titolo": "Volo ATL → SJO — Delta 1931",
+          "tipo": "volo",
+          "placeId": "sjo-alajuela",
+          "note": "Arrivo alle 22:15 ora locale del Costa Rica",
+          "statoPrenotazione": "confermato",
+          "riferimentoPrenotazione": "GKXCC4"
+        },
+        {
+          "id": "d1-a4",
+          "oraInizio": "22:15",
+          "oraFine": null,
+          "titolo": "Ritiro dell'auto a noleggio",
+          "tipo": "logistica",
+          "placeId": "sjo-alajuela",
+          "note": "Verificare l'orario di chiusura del banco: l'arrivo è in tarda serata",
+          "statoPrenotazione": "da_prenotare",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d1-a5",
+          "oraInizio": null,
+          "oraFine": null,
+          "titolo": "Trasferimento in alloggio (zona Alajuela) o partenza notturna verso sud",
+          "tipo": "spostamento",
+          "placeId": "sjo-alajuela",
+          "note": null,
+          "statoPrenotazione": "da_prenotare",
+          "riferimentoPrenotazione": null
+        }
+      ],
+      "numero": 1
+    },
+    {
+      "data": "2026-12-27",
+      "titolo": "Dominical e Parco Marino Ballena",
+      "stato": "confermato",
+      "placeIds": [
+        "dominical-uvita"
+      ],
+      "lodgingId": "lod-dominical",
+      "contattoIds": [],
+      "activities": [
+        {
+          "id": "d2-a1",
+          "oraInizio": "07:00",
+          "oraFine": "10:30",
+          "titolo": "Trasferimento SJO → costa del Pacifico sud",
+          "tipo": "spostamento",
+          "placeId": "dominical-uvita",
+          "note": "Circa 3h30 di auto",
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d2-a2",
+          "oraInizio": "11:00",
+          "oraFine": null,
+          "titolo": "Spiagge di Dominical",
+          "tipo": "visita",
+          "placeId": "dominical-uvita",
+          "note": "Zona nota per il surf",
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d2-a3",
+          "oraInizio": null,
+          "oraFine": null,
+          "titolo": "Parco Marino Ballena — “coda di balena”",
+          "tipo": "visita",
+          "placeId": "dominical-uvita",
+          "note": "Controllare gli orari di marea: la lingua di sabbia emerge con la bassa marea",
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d2-a4",
+          "oraInizio": "17:00",
+          "oraFine": null,
+          "titolo": "Avvistamento fauna e tramonto sul Pacifico",
+          "tipo": "relax",
+          "placeId": "dominical-uvita",
+          "note": null,
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        }
+      ],
+      "numero": 2
+    },
+    {
+      "data": "2026-12-28",
+      "titolo": "Manuel Antonio e trasferimento a Paquera",
+      "stato": "confermato",
+      "placeIds": [
+        "manuel-antonio",
+        "puntarenas",
+        "paquera"
+      ],
+      "lodgingId": "lod-paquera",
+      "contattoIds": [
+        "guida-manuel-antonio"
+      ],
+      "activities": [
+        {
+          "id": "d3-a1",
+          "oraInizio": "07:00",
+          "oraFine": "11:00",
+          "titolo": "Parco Nazionale Manuel Antonio",
+          "tipo": "visita",
+          "placeId": "manuel-antonio",
+          "note": "Arrivare all'apertura. Ingresso da prenotare online (SINAC)",
+          "statoPrenotazione": "da_prenotare",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d3-a2",
+          "oraInizio": "11:30",
+          "oraFine": "14:45",
+          "titolo": "Trasferimento verso Puntarenas",
+          "tipo": "spostamento",
+          "placeId": "puntarenas",
+          "note": "Circa 200 km, 3h15",
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d3-a3",
+          "oraInizio": null,
+          "oraFine": null,
+          "titolo": "Traghetto Puntarenas → Paquera",
+          "tipo": "traghetto",
+          "placeId": "paquera",
+          "note": "Attraversamento del Golfo di Nicoya — verificare gli orari e prenotare",
+          "statoPrenotazione": "da_prenotare",
+          "riferimentoPrenotazione": null
+        }
+      ],
+      "numero": 3
+    },
+    {
+      "data": "2026-12-29",
+      "titolo": "Isla Tortuga e bioluminescenza",
+      "stato": "confermato",
+      "placeIds": [
+        "refugio-curu",
+        "isla-tortuga"
+      ],
+      "lodgingId": "lod-curu",
+      "contattoIds": [],
+      "activities": [
+        {
+          "id": "d4-a1",
+          "oraInizio": null,
+          "oraFine": null,
+          "titolo": "Ingresso al Refugio Curú",
+          "tipo": "logistica",
+          "placeId": "refugio-curu",
+          "note": "$18 a persona",
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d4-a2",
+          "oraInizio": "12:30",
+          "oraFine": "17:00",
+          "titolo": "Partenza in panga per Isla Tortuga — snorkeling e spiaggia",
+          "tipo": "tour",
+          "placeId": "isla-tortuga",
+          "note": null,
+          "statoPrenotazione": "da_prenotare",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d4-a3",
+          "oraInizio": "17:00",
+          "oraFine": null,
+          "titolo": "Tramonto",
+          "tipo": "relax",
+          "placeId": "isla-tortuga",
+          "note": null,
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d4-a4",
+          "oraInizio": null,
+          "oraFine": "19:30",
+          "titolo": "Nuoto notturno nella bioluminescenza e rientro a Curú",
+          "tipo": "tour",
+          "placeId": "refugio-curu",
+          "note": "Serve la torcia frontale",
+          "statoPrenotazione": "da_prenotare",
+          "riferimentoPrenotazione": null
+        }
+      ],
+      "numero": 4
+    },
+    {
+      "data": "2026-12-30",
+      "titolo": "Verso La Fortuna e cultura locale",
+      "stato": "confermato",
+      "placeIds": [
+        "la-fortuna"
+      ],
+      "lodgingId": "lod-fortuna",
+      "contattoIds": [],
+      "activities": [
+        {
+          "id": "d5-a1",
+          "oraInizio": "08:00",
+          "oraFine": null,
+          "titolo": "Reserva Sloths — bradipi (opzionale)",
+          "tipo": "visita",
+          "placeId": null,
+          "note": "Attività opzionale del mattino",
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d5-a2",
+          "oraInizio": null,
+          "oraFine": null,
+          "titolo": "Trasferimento verso La Fortuna",
+          "tipo": "spostamento",
+          "placeId": "la-fortuna",
+          "note": "Circa 250 km, 5h",
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d5-a3",
+          "oraInizio": "18:00",
+          "oraFine": null,
+          "titolo": "Lezione di cucina costaricana con cena tipica",
+          "tipo": "tour",
+          "placeId": "la-fortuna",
+          "note": null,
+          "statoPrenotazione": "da_prenotare",
+          "riferimentoPrenotazione": null
+        }
+      ],
+      "numero": 5
+    },
+    {
+      "data": "2026-12-31",
+      "titolo": "Trekking sul vulcano e Capodanno a Bajos del Toro",
+      "stato": "confermato",
+      "placeIds": [
+        "la-fortuna",
+        "bajos-del-toro",
+        "recreo-verde"
+      ],
+      "lodgingId": "lod-recreo-verde",
+      "contattoIds": [],
+      "activities": [
+        {
+          "id": "d6-a1",
+          "oraInizio": "08:00",
+          "oraFine": "11:30",
+          "titolo": "Trekking nella riserva El Silencio",
+          "tipo": "visita",
+          "placeId": "la-fortuna",
+          "note": "Colate laviche e foresta ai piedi dell'Arenal",
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d6-a2",
+          "oraInizio": "12:00",
+          "oraFine": "14:00",
+          "titolo": "Trasferimento verso Bajos del Toro",
+          "tipo": "spostamento",
+          "placeId": "bajos-del-toro",
+          "note": "Circa 80 km, 2h",
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d6-a3",
+          "oraInizio": "15:00",
+          "oraFine": null,
+          "titolo": "Bagno nel canyon naturale di Poza Azul",
+          "tipo": "visita",
+          "placeId": "bajos-del-toro",
+          "note": null,
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d6-a4",
+          "oraInizio": "20:00",
+          "oraFine": null,
+          "titolo": "Cenone e festeggiamenti di Capodanno",
+          "tipo": "pasto",
+          "placeId": "recreo-verde",
+          "note": null,
+          "statoPrenotazione": "da_prenotare",
+          "riferimentoPrenotazione": null
+        }
+      ],
+      "numero": 6
+    },
+    {
+      "data": "2027-01-01",
+      "titolo": "Cascata Vuelta al Cañón",
+      "stato": "confermato",
+      "placeIds": [
+        "bajos-del-toro",
+        "recreo-verde"
+      ],
+      "lodgingId": "lod-recreo-verde",
+      "contattoIds": [],
+      "activities": [
+        {
+          "id": "d7-a1",
+          "oraInizio": "10:00",
+          "oraFine": null,
+          "titolo": "Trekking alla cascata Vuelta al Cañón",
+          "tipo": "visita",
+          "placeId": "bajos-del-toro",
+          "note": "Sentiero isolato, possibilità di bagno",
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d7-a2",
+          "oraInizio": "20:00",
+          "oraFine": null,
+          "titolo": "Cena di gruppo",
+          "tipo": "pasto",
+          "placeId": "recreo-verde",
+          "note": null,
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        }
+      ],
+      "numero": 7
+    },
+    {
+      "data": "2027-01-02",
+      "titolo": "Dalle montagne ai Caraibi",
+      "stato": "confermato",
+      "placeIds": [
+        "puerto-viejo"
+      ],
+      "lodgingId": "lod-puerto-viejo",
+      "contattoIds": [],
+      "activities": [
+        {
+          "id": "d8-a1",
+          "oraInizio": "08:00",
+          "oraFine": "12:00",
+          "titolo": "Trasferimento verso la costa atlantica (via Guápiles)",
+          "tipo": "spostamento",
+          "placeId": "puerto-viejo",
+          "note": "Circa 4h",
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d8-a2",
+          "oraInizio": "14:00",
+          "oraFine": null,
+          "titolo": "Pomeriggio libero a Puerto Viejo",
+          "tipo": "relax",
+          "placeId": "puerto-viejo",
+          "note": "Mercatini, musica, atmosfera caraibica",
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        }
+      ],
+      "numero": 8
+    },
+    {
+      "data": "2027-01-03",
+      "titolo": "Parco Cahuita e avvicinamento a Turrialba",
+      "stato": "confermato",
+      "placeIds": [
+        "cahuita",
+        "turrialba"
+      ],
+      "lodgingId": "lod-turrialba",
+      "contattoIds": [],
+      "activities": [
+        {
+          "id": "d9-a1",
+          "oraInizio": "08:00",
+          "oraFine": "13:00",
+          "titolo": "Sentiero costiero del Parco Nazionale Cahuita",
+          "tipo": "visita",
+          "placeId": "cahuita",
+          "note": "Barriera corallina, spiagge bianche, scimmie e bradipi",
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d9-a2",
+          "oraInizio": "16:00",
+          "oraFine": null,
+          "titolo": "Trasferimento serale verso ovest, in vista del Vulcano Turrialba",
+          "tipo": "spostamento",
+          "placeId": "turrialba",
+          "note": null,
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        }
+      ],
+      "numero": 9
+    },
+    {
+      "data": "2027-01-04",
+      "titolo": "Vulcano Turrialba e Cartago",
+      "stato": "confermato",
+      "placeIds": [
+        "turrialba",
+        "cartago"
+      ],
+      "lodgingId": "lod-cartago",
+      "contattoIds": [],
+      "activities": [
+        {
+          "id": "d10-a1",
+          "oraInizio": "07:00",
+          "oraFine": "08:30",
+          "titolo": "Trasferimento all'ingresso del parco",
+          "tipo": "spostamento",
+          "placeId": "turrialba",
+          "note": "1h30 di auto",
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d10-a2",
+          "oraInizio": null,
+          "oraFine": "10:00",
+          "titolo": "Trekking guidato sul Vulcano Turrialba",
+          "tipo": "tour",
+          "placeId": "turrialba",
+          "note": "Ingresso al parco entro le 10:00",
+          "statoPrenotazione": "da_prenotare",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d10-a3",
+          "oraInizio": "15:00",
+          "oraFine": null,
+          "titolo": "Trasferimento a Cartago",
+          "tipo": "spostamento",
+          "placeId": "cartago",
+          "note": null,
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        }
+      ],
+      "numero": 10
+    },
+    {
+      "data": "2027-01-05",
+      "titolo": "Vulcano Irazú e Valle de Orosi",
+      "stato": "proposta",
+      "placeIds": [
+        "irazu-orosi"
+      ],
+      "lodgingId": "lod-orosi",
+      "contattoIds": [],
+      "note": "Giornata dell'estensione proposta per i giorni 05–08/01: da confermare.",
+      "activities": [
+        {
+          "id": "d11-a1",
+          "oraInizio": "06:30",
+          "oraFine": "10:00",
+          "titolo": "Salita al cratere del Vulcano Irazú (3.432 m)",
+          "tipo": "visita",
+          "placeId": "irazu-orosi",
+          "note": "Cielo più limpido nelle prime ore",
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d11-a2",
+          "oraInizio": "11:00",
+          "oraFine": null,
+          "titolo": "Valle de Orosi: Giardino Lankester, rovine di Ujarrás, Mirador",
+          "tipo": "visita",
+          "placeId": "irazu-orosi",
+          "note": null,
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d11-a3",
+          "oraInizio": "16:00",
+          "oraFine": null,
+          "titolo": "Terme della valle (opzionale)",
+          "tipo": "relax",
+          "placeId": "irazu-orosi",
+          "note": null,
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        }
+      ],
+      "numero": 11
+    },
+    {
+      "data": "2027-01-06",
+      "titolo": "Trasferimento a Monteverde",
+      "stato": "proposta",
+      "placeIds": [
+        "monteverde"
+      ],
+      "lodgingId": "lod-monteverde",
+      "contattoIds": [],
+      "note": "Giornata dell'estensione proposta: da confermare.",
+      "activities": [
+        {
+          "id": "d12-a1",
+          "oraInizio": "08:00",
+          "oraFine": "12:00",
+          "titolo": "Trasferimento verso Monteverde",
+          "tipo": "spostamento",
+          "placeId": "monteverde",
+          "note": "Circa 4h",
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d12-a2",
+          "oraInizio": "14:00",
+          "oraFine": null,
+          "titolo": "Ponti sospesi sulla canopia (Selvatura o Sky Walk)",
+          "tipo": "tour",
+          "placeId": "monteverde",
+          "note": null,
+          "statoPrenotazione": "da_prenotare",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d12-a3",
+          "oraInizio": "18:30",
+          "oraFine": null,
+          "titolo": "Camminata notturna guidata",
+          "tipo": "tour",
+          "placeId": "monteverde",
+          "note": null,
+          "statoPrenotazione": "da_prenotare",
+          "riferimentoPrenotazione": null
+        }
+      ],
+      "numero": 12
+    },
+    {
+      "data": "2027-01-07",
+      "titolo": "Riserva di Monteverde",
+      "stato": "proposta",
+      "placeIds": [
+        "monteverde"
+      ],
+      "lodgingId": "lod-monteverde",
+      "contattoIds": [],
+      "note": "Giornata dell'estensione proposta: da confermare.",
+      "activities": [
+        {
+          "id": "d13-a1",
+          "oraInizio": "07:00",
+          "oraFine": "12:00",
+          "titolo": "Riserva Biologica Bosque Nuboso Monteverde",
+          "tipo": "visita",
+          "placeId": "monteverde",
+          "note": "Possibile avvistamento del quetzal",
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d13-a2",
+          "oraInizio": "14:00",
+          "oraFine": null,
+          "titolo": "Zip-line sulla foresta nuvolosa o piantagione di caffè/cacao",
+          "tipo": "tour",
+          "placeId": "monteverde",
+          "note": null,
+          "statoPrenotazione": "da_prenotare",
+          "riferimentoPrenotazione": null
+        }
+      ],
+      "numero": 13
+    },
+    {
+      "data": "2027-01-08",
+      "titolo": "Rientro verso San José",
+      "stato": "proposta",
+      "placeIds": [
+        "sjo-alajuela"
+      ],
+      "lodgingId": "lod-sjo-2",
+      "contattoIds": [],
+      "note": "Giornata dell'estensione proposta: da confermare.",
+      "activities": [
+        {
+          "id": "d14-a1",
+          "oraInizio": "09:00",
+          "oraFine": "12:00",
+          "titolo": "Trasferimento verso San José",
+          "tipo": "spostamento",
+          "placeId": "sjo-alajuela",
+          "note": "Circa 3h",
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d14-a2",
+          "oraInizio": "14:00",
+          "oraFine": null,
+          "titolo": "Tour di una finca di caffè (zona Poás/Naranjo) o centro di San José",
+          "tipo": "visita",
+          "placeId": "sjo-alajuela",
+          "note": null,
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d14-a3",
+          "oraInizio": "20:00",
+          "oraFine": null,
+          "titolo": "Cena di fine viaggio",
+          "tipo": "pasto",
+          "placeId": "sjo-alajuela",
+          "note": null,
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        }
+      ],
+      "numero": 14
+    },
+    {
+      "data": "2027-01-09",
+      "titolo": "Rientro in Italia",
+      "stato": "confermato",
+      "placeIds": [
+        "sjo-alajuela"
+      ],
+      "lodgingId": null,
+      "contattoIds": [],
+      "note": "Si dorme in volo. Il rientro prosegue il 10/01.",
+      "activities": [
+        {
+          "id": "d15-a1",
+          "oraInizio": null,
+          "oraFine": "11:00",
+          "titolo": "Riconsegna dell'auto a noleggio",
+          "tipo": "logistica",
+          "placeId": "sjo-alajuela",
+          "note": "Entro le 11:00",
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d15-a2",
+          "oraInizio": "14:10",
+          "oraFine": "19:20",
+          "titolo": "Volo SJO → ATL — Delta 1756",
+          "tipo": "volo",
+          "placeId": null,
+          "note": "Orari in ora locale di partenza e arrivo",
+          "statoPrenotazione": "confermato",
+          "riferimentoPrenotazione": "GKXCC4"
+        },
+        {
+          "id": "d15-a3",
+          "oraInizio": "21:50",
+          "oraFine": null,
+          "titolo": "Volo ATL → CDG — Delta 84",
+          "tipo": "volo",
+          "placeId": null,
+          "note": "Arrivo il giorno successivo alle 12:20 ora di Parigi",
+          "statoPrenotazione": "confermato",
+          "riferimentoPrenotazione": "GKXCC4"
+        }
+      ],
+      "numero": 15
+    },
+    {
+      "data": "2027-01-10",
+      "titolo": "Arrivo a Bologna",
+      "stato": "confermato",
+      "placeIds": [],
+      "lodgingId": null,
+      "contattoIds": [],
+      "activities": [
+        {
+          "id": "d16-a1",
+          "oraInizio": null,
+          "oraFine": "12:20",
+          "titolo": "Arrivo a Parigi CDG (Delta 84)",
+          "tipo": "volo",
+          "placeId": null,
+          "note": "Ora locale francese",
+          "statoPrenotazione": "confermato",
+          "riferimentoPrenotazione": "GKXCC4"
+        },
+        {
+          "id": "d16-a2",
+          "oraInizio": "12:10",
+          "oraFine": "13:55",
+          "titolo": "Volo CDG → BLQ — Delta 8421",
+          "tipo": "volo",
+          "placeId": null,
+          "note": "Coincidenza indicata su Notion: verificare, l'orario di partenza precede l'arrivo del volo da Atlanta",
+          "statoPrenotazione": "confermato",
+          "riferimentoPrenotazione": "GKXCC4"
+        }
+      ],
+      "numero": 16
+    }
+  ]
+}

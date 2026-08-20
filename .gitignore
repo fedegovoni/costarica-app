@@ -1,0 +1,18 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+.env
+.env.local
+
+# Dati personali dei partecipanti: MAI versionati
+content/private/
+public/passaporti/
+
+playwright-report/
+test-results/
+tests/uat/report/*.png
+
+.DS_Store
