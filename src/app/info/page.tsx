@@ -1,9 +1,10 @@
-import { Plane, Car, ShieldCheck, Users, PhoneCall } from "lucide-react";
+import { Plane, Car, ShieldCheck, Users, PhoneCall, Banknote } from "lucide-react";
 import ContactList from "@/components/ContactList";
 import DatoRiservato from "@/components/DatoRiservato";
-import { contacts, days, trip } from "@/lib/itinerary";
+import { contacts, days, lodgings, trip } from "@/lib/itinerary";
+import { contantiPernottamenti } from "@/lib/pagamento";
 import { getTripPrivate } from "@/lib/private";
-import { dataBreve, intervalloOrario } from "@/lib/format";
+import { dataBreve, dataScheda, intervalloOrario } from "@/lib/format";
 
 export const metadata = { title: "Informazioni di viaggio — Costa Rica 2026/27" };
 
@@ -36,6 +37,7 @@ export default function PaginaInfo() {
   const emergenze = contacts.filter(
     (c) => c.ruolo === "emergenza" || c.ruolo === "consolato",
   );
+  const contanti = contantiPernottamenti(days, lodgings);
   const voliDelViaggio = days.flatMap((d) =>
     d.activities.filter((a) => a.tipo === "volo").map((a) => ({ ...a, data: d.data })),
   );
@@ -221,6 +223,40 @@ export default function PaginaInfo() {
 
       <Sezione id="h-emergenze" titolo="Numeri utili in Costa Rica" Icon={PhoneCall}>
         <ContactList contatti={emergenze} />
+      </Sezione>
+
+      {/* Dall'itinerario, non dal file privato: presente anche in modalità ridotta (UC-03 A1). */}
+      <Sezione id="h-contanti" titolo="Contanti per i pernottamenti" Icon={Banknote}>
+        <div className="rounded-lg bg-white/70 p-3 text-sm">
+          {contanti.totale === null ? (
+            <p>Nessun pernottamento richiede contanti.</p>
+          ) : (
+            <>
+              <p className="text-inchiostro/70">Totale contanti</p>
+              <p className="text-2xl font-semibold tabular-nums">{contanti.totale}</p>
+              {contanti.mancanti && <p className="font-medium text-ambra-600">{contanti.mancanti}</p>}
+              {contanti.diCui.map((t) => (
+                <p key={t}>{t}</p>
+              ))}
+              <ul className="mt-2 divide-y divide-sabbia-100 border-t border-sabbia-100">
+                {contanti.righe.map((r) => (
+                  <li key={r.data} className="py-2">
+                    <p className="tabular-nums text-inchiostro/70">{dataScheda(r.data)}</p>
+                    <p className="flex justify-between gap-2">
+                      <span className="font-medium">{r.struttura}</span>
+                      <span
+                        className={`shrink-0 font-medium ${r.mancante ? "text-ambra-600" : "tabular-nums"}`}
+                      >
+                        {r.importo}
+                      </span>
+                    </p>
+                    <p>{r.tipo}</p>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </div>
       </Sezione>
     </div>
   );

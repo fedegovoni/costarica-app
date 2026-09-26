@@ -12,8 +12,14 @@ manca qui, non va usato nel codice né nell'UI finché non viene aggiunto.
 | **Pernottamento** (`Lodging`) | Dove si dorme una notte: struttura, tappa di riferimento, stato e riferimento della prenotazione. |
 | **Contatto** (`Contact`) | Un numero da chiamare: guida, struttura, noleggio, emergenza, consolato. |
 | **Stato di prenotazione** | `confermato` (prenotato o comunque certo), `da_prenotare` (previsto ma non ancora prenotato), `proposta` (idea non ancora decisa), `non_richiesta` (non serve prenotare). |
-| **Stato del giorno** | `confermato` (l'itinerario del giorno è deciso) o `proposta` (giornata dell'estensione 05–08/01, ancora da confermare). |
+| **Stato del giorno** | `confermato` (l'itinerario del giorno è deciso) o `proposta` (giornata ancora da confermare). Oggi tutti i giorni sono `confermato`. |
 | **Info utile** | Un'informazione sul posto presa da una fonte esterna, con il nome della fonte e la data in cui è stata raccolta. |
 | **Luogo di interesse** | Un punto notevole dentro o vicino a una tappa, non necessariamente in programma. |
-| **Estensione** | I giorni 05–08/01, proposti ma non ancora confermati (alternative: Tortuguero, Santa Teresa, Rio Celeste). |
+| **Scheda del giorno** | Riepilogo compatto di un giorno: data, pernottamento con stato, spostamento, riassunto attività. Stessa scheda in elenco giorni, dettaglio e mappa (UC-04). |
+| **Spostamento** (del giorno) | "Origine → Destinazione" derivato dai pernottamenti della notte prima e di stanotte, con tappe intermedie e mezzi (UC-04). |
+| **Soggiorno** | Notti consecutive nella stessa tappa. Arrivo = prima notte, partenza = giorno dopo l'ultima notte. Una tappa può averne più di uno (SJO). |
+| **Giorno di check-in** | Il giorno della prima notte di un soggiorno in una struttura (es. 28/12 per Drake, non il 29/12). |
+| **Avviso di pagamento** | Avviso sul pernottamento derivato da `Lodging.pagamento`. Tipi: *contanti* (si paga in contanti, eventualmente con un'alternativa come PayPal; es. Drake, Kaeli), *deposito in contanti* (cauzione restituita al check-out; es. Nani House), *solo carta* (niente contanti; es. Hilton, Blue Morpho). UC-02, UC-04. |
+| **Promemoria contanti** | Avviso "Domani serve contante" mostrato il giorno prima del check-in in una struttura con contanti o deposito, ovunque si dorma quel giorno (UC-02 RB-C5). |
+| **Totale contanti** | In `/info`: somma degli importi di contanti e depositi dei pernottamenti, cioè il massimo che può servire, con in evidenza la quota di deposito restituita e quella pagabile con PayPal (UC-03 RB-6). |
 | **Dati privati** | Documenti dei partecipanti, codice di prenotazione dei voli, noleggio auto, assicurazione. Vivono in `content/private/`, mai versionati. |

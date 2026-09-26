@@ -5,6 +5,8 @@ import DayNav from "@/components/DayNav";
 import ActivityTable from "@/components/ActivityTable";
 import ContactList from "@/components/ContactList";
 import StatoBadge from "@/components/StatoBadge";
+import SchedaGiorno from "@/components/SchedaGiorno";
+import AvvisoPagamento from "@/components/AvvisoPagamento";
 import {
   attivitaOrdinate,
   days,
@@ -14,8 +16,10 @@ import {
   getPlace,
   giornoPrecedente,
   giornoSuccessivo,
+  lodgings,
 } from "@/lib/itinerary";
-import { dataEstesa } from "@/lib/format";
+import { pagamentiDelGiorno } from "@/lib/pagamento";
+import { riassuntoGiorno } from "@/lib/scheda";
 
 export function generateStaticParams() {
   return days.map((d) => ({ data: d.data }));
@@ -33,6 +37,7 @@ export default async function PaginaGiorno({
   const attivita = attivitaOrdinate(day);
   const lodging = getLodging(day.lodgingId);
   const luogoPernottamento = getPlace(lodging?.placeId);
+  const pagamenti = pagamentiDelGiorno(day.data, days, lodgings);
   const tappe = day.placeIds.map((id) => getPlace(id)).filter((p) => p !== undefined);
   const contattiDelGiorno = [
     ...day.contattoIds,
@@ -50,18 +55,18 @@ export default async function PaginaGiorno({
         successivo={giornoSuccessivo(day.data)?.data}
       />
 
-      <header>
-        <p className="text-xs uppercase tracking-wide text-inchiostro/50">
-          Giorno {day.numero} di {days.length} · {dataEstesa(day.data)}
-        </p>
-        <h1 className="mt-1 text-xl font-semibold">{day.titolo}</h1>
-        {day.stato === "proposta" && (
-          <p className="mt-2 inline-flex rounded-md bg-sabbia-100 px-3 py-1 text-sm text-oceano-600">
-            Giornata proposta, ancora da confermare.
-          </p>
+      <div className="space-y-2">
+        <SchedaGiorno r={riassuntoGiorno(day)} variante="intestazione" />
+        {pagamenti.domani && (
+          <AvvisoPagamento
+            pagamento={pagamenti.domani.pagamento}
+            struttura={pagamenti.domani.struttura}
+            momento="domani"
+            forma="blocco"
+          />
         )}
-        {day.note && <p className="mt-2 text-sm text-inchiostro/70">{day.note}</p>}
-      </header>
+        {day.note && <p className="text-sm text-inchiostro/70">{day.note}</p>}
+      </div>
 
       <section aria-labelledby="h-attivita" className="space-y-2">
         <h2 id="h-attivita" className="text-sm font-semibold uppercase tracking-wide text-inchiostro/50">
@@ -77,6 +82,9 @@ export default async function PaginaGiorno({
         >
           <BedDouble size={16} aria-hidden /> Pernottamento
         </h2>
+        {pagamenti.stanotte && (
+          <AvvisoPagamento pagamento={pagamenti.stanotte.pagamento} momento="stanotte" forma="blocco" />
+        )}
         {lodging ? (
           <div className="rounded-lg bg-white/70 p-3">
             <div className="flex flex-wrap items-center gap-2">

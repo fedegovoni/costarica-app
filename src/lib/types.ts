@@ -50,6 +50,16 @@ export type Contact = {
   note?: string | null;
 };
 
+/** Modalità di pagamento al banco (UC-02 RB-C1…RB-C8). `alternativa` solo con `contanti`. */
+export type Pagamento = {
+  tipo: "contanti" | "deposito_contanti" | "solo_carta";
+  /** Totale del soggiorno, non per notte. Assente = "importo da confermare". */
+  importo?: number;
+  valuta: "USD";
+  alternativa?: string;
+  nota?: string;
+};
+
 export type Lodging = {
   id: string;
   nome: string;
@@ -59,6 +69,7 @@ export type Lodging = {
   riferimentoPrenotazione?: string | null;
   contattoIds: string[];
   note?: string | null;
+  pagamento?: Pagamento;
 };
 
 export type Activity = {

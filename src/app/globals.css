@@ -12,7 +12,7 @@
   --color-oceano-500: #1d6f8b;
   --color-oceano-600: #175a72;
   --color-ambra-100: #fdf0d5;
-  --color-ambra-600: #a86b00;
+  --color-ambra-600: #8a5700;
   --color-inchiostro: #17211c;
 }
 
@@ -34,4 +34,11 @@ body {
 :focus-visible {
   outline: 3px solid var(--color-oceano-500);
   outline-offset: 2px;
+}
+
+/* La card della tappa (MapView) porta già superficie, padding e ombra. */
+.popup-tappa .maplibregl-popup-content {
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
 }

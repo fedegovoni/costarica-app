@@ -22,7 +22,8 @@ a un posto di blocco, o in una situazione di emergenza.
       (mascherati);
    d. **Assicurazione di viaggio** — compagnia, polizza (mascherata), centrale operativa;
    e. **Numeri utili in Costa Rica** — 911, Cruz Roja, Bomberos, Policía, Tránsito,
-      Policía Turística, Ambasciata d'Italia (centralino e emergenza 24/7).
+      Policía Turística, Ambasciata d'Italia (centralino e emergenza 24/7);
+   f. **Contanti per i pernottamenti** — totale e righe per struttura (RB-6).
 
 ## Flussi alternativi ed eccezioni
 - **A1 — File privato assente**: l'app mostra un avviso e degrada a modalità ridotta
@@ -38,9 +39,28 @@ a un posto di blocco, o in una situazione di emergenza.
 - I numeri di emergenza sono sempre presenti, anche senza il file privato.
 - L'elenco dei voli è generato dalle attività di tipo `volo` dell'itinerario: una sola
   fonte, nessuna duplicazione.
+- **RB-6 — Contanti per i pernottamenti** *(estensione `READY_FOR_DESIGN` del 25/09/2026,
+  richiesta di Federico; regole del dato in UC-02 RB-C1…RB-C8)*.
+  - Fonte: `Lodging.pagamento` con tipo `contanti` o `deposito_contanti` in
+    `content/itinerary.json`. Nessun dato privato: il blocco c'è anche in modalità ridotta (A1).
+    `solo_carta` non entra.
+  - Una riga per pernottamento, in ordine di check-in: data, struttura, importo, tipo.
+    Oggi: 28/12 Cabañas Tico Gringo US$197,10 (solo contanti); 31/12 Nani House US$70
+    (deposito, restituito al check-out); 08/01 Kaeli US$141,25 (contanti o PayPal).
+  - **Totale** = somma di tutti gli importi delle righe, deposito e voci con alternativa
+    inclusi: è il contante massimo che può servire. Oggi "US$408,35".
+  - Sotto il totale, le due voci che lo riducono, esplicitate: "di cui US$70 deposito,
+    restituito al check-out" e "di cui US$141,25 pagabili con PayPal". Nessun minimo o
+    picco calcolato dall'app.
+  - Importo mancante in una riga: la riga dice "importo da confermare", il totale diventa
+    "almeno US$…" con "N importi da confermare", e la riga "di cui…" corrispondente (deposito
+    o PayPal) si omette.
+  - Nessun pernottamento con contanti o deposito: il blocco resta, con il testo "Nessun
+    pernottamento richiede contanti.".
 
 ## Dati coinvolti
-`Traveler`, `TripPrivate`, `Contact` (ruolo `emergenza` e `consolato`), `Activity` (tipo `volo`).
+`Traveler`, `TripPrivate`, `Contact` (ruolo `emergenza` e `consolato`), `Activity` (tipo `volo`),
+`Lodging` (`nome`, `pagamento`, notti via `Day.lodgingId`).
 
 ## Criteri di accettazione
 - **CA1** — Dato il file privato presente, quando si apre `/info`, il numero di passaporto
@@ -52,11 +72,24 @@ a un posto di blocco, o in una situazione di emergenza.
   elencati tutti con data e orario.
 - **CA5** — Dato il noleggio non ancora prenotato, quando si apre `/info`, è indicato
   "da prenotare".
+- **CA6** — Dati i dati attuali, quando si apre `/info`, il blocco contanti elenca Tico Gringo
+  US$197,10, Nani House US$70 (deposito) e Kaeli US$141,25 (contanti o PayPal), totale
+  US$408,35, "di cui US$70 deposito, restituito al check-out" e "di cui US$141,25 pagabili
+  con PayPal"; nessuna struttura "solo carta".
+- **CA7** — Dato il file privato assente o la rete assente, quando si apre `/info`, il blocco
+  contanti è completo.
+- **CA8** — Dato un pernottamento con contanti senza importo (fixture), quando si apre
+  `/info`, la riga dice "importo da confermare", il totale "almeno US$…" e la riga "di cui…"
+  di quel pernottamento (se deposito o PayPal) non compare.
+- **CA9** — Dato un itinerario senza pernottamenti con contanti (fixture), quando si apre
+  `/info`, il blocco dice "Nessun pernottamento richiede contanti.".
 
 ## Criteri di privacy
 È la sezione più sensibile dell'app. Valgono integralmente le regole di `docs/privacy.md`:
 mascheramento di default, file privati mai versionati, nessuno screenshot con dati reali,
 e la sezione non va pubblicata in chiaro su un URL raggiungibile.
+Il blocco contanti (RB-6) non contiene dati personali (niente nomi, carte, account PayPal):
+viene dall'itinerario versionato. Il rischio "contanti a bordo" è descritto in UC-02.
 
 ## Fuori scope
 Upload dei documenti dall'app, cifratura locale, condivisione dei documenti tra partecipanti.

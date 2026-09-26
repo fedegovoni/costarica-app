@@ -16,13 +16,16 @@ non solo nel tempo.
 2. L'app mostra il Costa Rica con un marker per ogni tappa dell'itinerario.
 3. Ogni marker riporta il **numero del giorno** in cui la tappa viene toccata la prima volta.
 4. Le tappe sono collegate da una traccia che segue l'ordine di visita.
-5. Toccando un marker si apre il **dettaglio del giorno** corrispondente (UC-02).
-6. Sotto la mappa è sempre presente l'**elenco delle tappe in ordine di visita**,
-   con la stessa navigazione.
+5. Passando sopra un marker (o con il focus da tastiera) si apre la **card della tappa**
+   (arrivo/partenza + scheda del giorno, UC-04). Con il puntatore, il clic sul marker apre il
+   **dettaglio del giorno** (UC-02); su touch il primo tocco apre la card e il link
+   "Apri giorno N" porta al dettaglio.
+6. Sotto la mappa è sempre presente l'**elenco dei giorni** (16 schede del giorno, UC-04),
+   con la stessa navigazione di `/giorni`.
 
 ## Flussi alternativi ed eccezioni
 - **A1 — Nessuna connessione.** Le tile non caricano: la mappa resta grigia, compare un
-  avviso non allarmante e l'elenco delle tappe rimane pienamente utilizzabile.
+  avviso non allarmante e l'elenco dei giorni rimane pienamente utilizzabile.
 - **A2 — Arrivo dalla vista giorno.** Se si arriva con `?tappa=<id>`, la mappa si centra
   su quella tappa.
 - **A3 — Tappe sovrapposte.** Più tappe vicine (es. Curú e Isla Tortuga) producono marker
@@ -39,8 +42,10 @@ non solo nel tempo.
 
 ## Criteri di accettazione
 - **CA1** — Dato un itinerario con N tappe distinte, la mappa mostra N marker.
-- **CA2** — Dato un marker del giorno K, quando lo si tocca, si apre `/giorni/<data del giorno K>`.
-- **CA3** — Data l'assenza di rete, quando si apre la mappa, l'elenco delle tappe è visibile
+- **CA2** — Dato un marker del giorno K, su dispositivo con puntatore, quando lo si clicca,
+  si apre `/giorni/<data del giorno K>`; su touch, quando lo si tocca, si apre la card della
+  tappa senza cambiare pagina, e toccando "Apri giorno K" si apre `/giorni/<data del giorno K>`.
+- **CA3** — Data l'assenza di rete, quando si apre la mappa, l'elenco dei giorni è visibile
   e navigabile e viene mostrato un avviso testuale.
 - **CA4** — Dato un link "Vedi sulla mappa" da un giorno, quando lo si segue, la mappa
   si centra sulla tappa indicata.

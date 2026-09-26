@@ -60,7 +60,20 @@ la build fallisce, di proposito.
 | `statoPrenotazione` | StatoPrenotazione | |
 | `riferimentoPrenotazione` | string? | Codice generico; i codici personali stanno nel file privato |
 | `contattoIds` | string[] | Devono esistere in `contacts` |
-| `note` | string? | |
+| `note` | string? | Testo libero; non viene letto per gli avvisi di pagamento |
+| `pagamento` | Pagamento? | Assente = nessun avviso di pagamento (UC-02 RB-C1) |
+
+### `Pagamento` (in `Lodging.pagamento`)
+| Campo | Tipo | Note |
+| --- | --- | --- |
+| `tipo` | `contanti` / `deposito_contanti` / `solo_carta` | |
+| `importo` | number? | Totale del soggiorno (non per notte), > 0. Assente = "importo da confermare" |
+| `valuta` | `"USD"` | Unico valore ammesso |
+| `alternativa` | string? | Metodo alternativo ai contanti (es. `"PayPal"`). **Solo con `tipo = contanti`** |
+| `nota` | string? | Testo breve mostrato con avviso e promemoria nel dettaglio, mai nella scheda |
+
+Validazione a build time (`src/lib/itinerary.ts`): `tipo` e `valuta` nell'elenco, `importo`
+numero > 0 se presente, `alternativa` con tipo diverso da `contanti` fa fallire la build.
 
 ### `Activity`
 | Campo | Tipo | Note |

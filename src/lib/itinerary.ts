@@ -46,12 +46,32 @@ function valida(it: Itinerary): Itinerary {
     if (!placeIds.has(l.placeId)) {
       errori.push(`Pernottamento "${l.id}": tappa "${l.placeId}" inesistente.`);
     }
+    errori.push(...erroriPagamento(l));
   }
 
   if (errori.length > 0) {
     throw new Error(`content/itinerary.json non valido:\n- ${errori.join("\n- ")}`);
   }
   return it;
+}
+
+const TIPI_PAGAMENTO = ["contanti", "deposito_contanti", "solo_carta"];
+
+/** UC-02 "Dati coinvolti": validazione di Lodging.pagamento. Esportata per i test. */
+export function erroriPagamento(l: Lodging): string[] {
+  const p = l.pagamento;
+  if (p === undefined) return [];
+  const e: string[] = [];
+  const pre = `Pernottamento "${l.id}", pagamento:`;
+  if (!TIPI_PAGAMENTO.includes(p.tipo)) e.push(`${pre} tipo "${p.tipo}" non valido.`);
+  if (p.valuta !== "USD") e.push(`${pre} valuta "${p.valuta}" non valida (solo USD).`);
+  if (p.importo !== undefined && !(typeof p.importo === "number" && p.importo > 0)) {
+    e.push(`${pre} importo deve essere un numero > 0.`);
+  }
+  if (p.alternativa !== undefined && p.tipo !== "contanti") {
+    e.push(`${pre} "alternativa" ammessa solo con tipo contanti.`);
+  }
+  return e;
 }
 
 const validato = valida(itinerary);

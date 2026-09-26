@@ -1,24 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useSyncExternalStore } from "react";
 import { CalendarCheck } from "lucide-react";
-
-/**
- * "Oggi" non può essere calcolato a build time: la pagina è statica e la data
- * resterebbe congelata. Si legge dal browser — che qui è la sorgente esterna —
- * sempre nel fuso del viaggio, senza setState dentro un effetto.
- */
-const sottoscrivi = () => () => {};
-
-function dataDiOggi(fusoOrario: string): string {
-  return new Intl.DateTimeFormat("en-CA", {
-    timeZone: fusoOrario,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(new Date());
-}
+import { useOggi } from "@/lib/oggi";
 
 export default function VaiAOggi({
   fusoOrario,
@@ -27,12 +11,7 @@ export default function VaiAOggi({
   fusoOrario: string;
   giorni: { data: string; numero: number }[];
 }) {
-  const oggiIso = useSyncExternalStore(
-    sottoscrivi,
-    () => dataDiOggi(fusoOrario),
-    () => null,
-  );
-
+  const oggiIso = useOggi(fusoOrario);
   const oggi = oggiIso ? giorni.find((g) => g.data === oggiIso) : undefined;
   if (!oggi) return null;
 

@@ -34,3 +34,18 @@ export function intervalloOrario(inizio?: string | null, fine?: string | null): 
   if (fine) return `entro ${fine}`;
   return "orario da definire";
 }
+
+function numerica(iso: string): string {
+  const { y, m, d } = parts(iso);
+  return `${String(d).padStart(2, "0")}/${String(m).padStart(2, "0")}/${y}`;
+}
+
+/** "sab 26/12/2026" — formato della scheda del giorno (UC-04 RB-1): l'anno serve, si scavalca il capodanno. */
+export function dataScheda(iso: string): string {
+  return `${GIORNI[parts(iso).dow].slice(0, 3)} ${numerica(iso)}`;
+}
+
+/** "sabato 26/12/2026" — per i nomi accessibili (lettura vocale). */
+export function dataSchedaEstesa(iso: string): string {
+  return `${GIORNI[parts(iso).dow]} ${numerica(iso)}`;
+}
