@@ -12,9 +12,9 @@
       "Giulia Sambri"
     ],
     "fonte": {
-      "nome": "Pagina Notion “Costa Rica”",
-      "url": "https://app.notion.com/p/37857bd2e45380449a44db353371b359",
-      "raccoltoIl": "2026-09-19"
+      "nome": "Pagina Notion “Costa Rica” (nuovo workspace)",
+      "url": "https://app.notion.com/p/f1aac0d17bc48303be53013127f9c815",
+      "raccoltoIl": "2026-11-29"
     }
   },
   "places": [
@@ -153,7 +153,7 @@
       "nome": "Parque Nacional Manuel Antonio",
       "regione": "Centro-Sud, Costa Pacifica",
       "coordinate": {
-        "lat": 9.3910,
+        "lat": 9.391,
         "lng": -84.1459
       },
       "coordinateApprossimate": false,
@@ -231,86 +231,6 @@
       ]
     },
     {
-      "id": "puerto-viejo",
-      "nome": "Puerto Viejo de Talamanca",
-      "regione": "Sud, Costa Caraibica",
-      "coordinate": {
-        "lat": 9.6497,
-        "lng": -82.7367
-      },
-      "coordinateApprossimate": false,
-      "descrizione": "Costa caraibica: atmosfera afro-caraibica, mercatini e musica.",
-      "infoUtili": [
-        {
-          "testo": "Sulla costa caraibica sono possibili piogge anche in stagione secca; repellente con DEET indispensabile.",
-          "fonte": {
-            "nome": "Pagina Notion “Costa Rica”",
-            "url": "https://app.notion.com/p/37857bd2e45380449a44db353371b359",
-            "raccoltoIl": "2026-08-20"
-          }
-        }
-      ],
-      "luoghiDiInteresse": []
-    },
-    {
-      "id": "monteverde",
-      "nome": "Monteverde / Santa Elena",
-      "regione": "Centro, Ovest",
-      "coordinate": {
-        "lat": 10.3275,
-        "lng": -84.8277
-      },
-      "coordinateApprossimate": false,
-      "descrizione": "Foresta nuvolosa: ponti sospesi, zip-line e avvistamento del quetzal.",
-      "infoUtili": [],
-      "luoghiDiInteresse": [
-        {
-          "nome": "Reserva Biológica Bosque Nuboso Monteverde"
-        },
-        {
-          "nome": "Selvatura / Sky Walk"
-        }
-      ]
-    },
-    {
-      "id": "terraba",
-      "nome": "Térraba",
-      "regione": "Sud, Ovest",
-      "coordinate": {
-        "lat": 9.0690,
-        "lng": -83.2888
-      },
-      "coordinateApprossimate": false,
-      "descrizione": "Territorio indigeno Bróran: Fiesta de los Diablitos tra dicembre e gennaio, tour del cacao.",
-      "infoUtili": [
-        {
-          "testo": "Contatto suggerito: Jeffrey Villanueva.",
-          "fonte": {
-            "nome": "Pagina Notion “Costa Rica”",
-            "url": "https://app.notion.com/p/37857bd2e45380449a44db353371b359",
-            "raccoltoIl": "2026-08-20"
-          }
-        },
-        {
-          "testo": "La Fiesta de los Diablitos più nota si tiene a Boruca, vicinissima a Térraba, dal 30/12 al 02/01: chiedere a Jeffrey Villanueva dove andare.",
-          "fonte": {
-            "nome": "Pagina Notion “Costa Rica”",
-            "url": "https://app.notion.com/p/37857bd2e45380449a44db353371b359",
-            "raccoltoIl": "2026-09-19"
-          }
-        }
-      ],
-      "luoghiDiInteresse": [
-        {
-          "nome": "Boruca",
-          "note": "Fiesta de los Diablitos, 30/12–02/01"
-        },
-        {
-          "nome": "Tour del cacao con comunità indigena"
-        }
-      ]
-    },
-    {
       "id": "montezuma",
       "nome": "Montezuma / Santa Teresa",
       "regione": "Sud Penisola di Nicoya",
@@ -344,7 +264,7 @@
       "nome": "Curubandé / Rincón de la Vieja",
       "regione": "Guanacaste",
       "coordinate": {
-        "lat": 10.6780,
+        "lat": 10.678,
         "lng": -85.4563
       },
       "coordinateApprossimate": false,
@@ -364,6 +284,141 @@
           "nome": "Catarata La Leona"
         }
       ]
+    },
+    {
+      "id": "puntarenas",
+      "nome": "Puntarenas (traghetto)",
+      "regione": "Costa Pacifica centrale",
+      "coordinate": {
+        "lat": 9.9777,
+        "lng": -84.8313
+      },
+      "coordinateApprossimate": true,
+      "descrizione": "Porto da cui parte il traghetto per Paquera, nel Golfo di Nicoya.",
+      "infoUtili": [
+        {
+          "testo": "Traghetto delle 15:00 del 31/12 per Paquera, auto inclusa (Naviera Tambor): da prenotare.",
+          "fonte": {
+            "nome": "Pagina Notion “Costa Rica”",
+            "url": "https://app.notion.com/p/37857bd2e45380449a44db353371b359",
+            "raccoltoIl": "2026-10-07"
+          }
+        }
+      ],
+      "luoghiDiInteresse": []
+    },
+    {
+      "id": "paquera",
+      "nome": "Paquera",
+      "regione": "Penisola di Nicoya",
+      "coordinate": {
+        "lat": 9.8205,
+        "lng": -84.9369
+      },
+      "coordinateApprossimate": true,
+      "descrizione": "Approdo del traghetto sulla Penisola di Nicoya.",
+      "infoUtili": [
+        {
+          "testo": "Da valutare tramonto e bioluminescenza prima di proseguire verso Santa Teresa.",
+          "fonte": {
+            "nome": "Pagina Notion “Costa Rica”",
+            "url": "https://app.notion.com/p/37857bd2e45380449a44db353371b359",
+            "raccoltoIl": "2026-10-07"
+          }
+        }
+      ],
+      "luoghiDiInteresse": []
+    },
+    {
+      "id": "tamarindo",
+      "nome": "Tamarindo",
+      "regione": "Guanacaste, Costa Pacifica",
+      "coordinate": {
+        "lat": 10.2993,
+        "lng": -85.8405
+      },
+      "coordinateApprossimate": true,
+      "descrizione": "Spiaggia e cittadina da surf nel nord del Pacifico.",
+      "infoUtili": [],
+      "luoghiDiInteresse": [
+        {
+          "nome": "Playa Tamarindo"
+        },
+        {
+          "nome": "Playa Langosta"
+        }
+      ]
+    },
+    {
+      "id": "rio-celeste",
+      "nome": "Rio Celeste / Bijagua",
+      "regione": "Zona Nord, Vulcano Tenorio",
+      "coordinate": {
+        "lat": 10.7306,
+        "lng": -85.0286
+      },
+      "coordinateApprossimate": true,
+      "descrizione": "La cascata e il fiume azzurro-turchese del Parco Nazionale Volcán Tenorio.",
+      "infoUtili": [
+        {
+          "testo": "Visita al parco circa 3h: conviene entrare all'apertura.",
+          "fonte": {
+            "nome": "Pagina Notion “Costa Rica”",
+            "url": "https://app.notion.com/p/37857bd2e45380449a44db353371b359",
+            "raccoltoIl": "2026-10-07"
+          }
+        }
+      ],
+      "luoghiDiInteresse": [
+        {
+          "nome": "Catarata Rio Celeste"
+        },
+        {
+          "nome": "Teñideros"
+        }
+      ]
+    },
+    {
+      "id": "turrialba",
+      "nome": "Turrialba",
+      "regione": "Valle Centrale, Est",
+      "coordinate": {
+        "lat": 9.9033,
+        "lng": -83.6813
+      },
+      "coordinateApprossimate": true,
+      "descrizione": "Base per il rafting sul Pacuare e per il vulcano Turrialba.",
+      "infoUtili": [],
+      "luoghiDiInteresse": [
+        {
+          "nome": "Rio Pacuare"
+        },
+        {
+          "nome": "Vulcano Turrialba"
+        }
+      ]
+    },
+    {
+      "id": "irazu",
+      "nome": "Vulcano Irazú",
+      "regione": "Cartago",
+      "coordinate": {
+        "lat": 9.9792,
+        "lng": -83.8522
+      },
+      "coordinateApprossimate": true,
+      "descrizione": "Il vulcano più alto del paese (3.432 m), con la laguna del cratere.",
+      "infoUtili": [
+        {
+          "testo": "Mattine più limpide: conviene arrivare presto.",
+          "fonte": {
+            "nome": "Pagina Notion “Costa Rica”",
+            "url": "https://app.notion.com/p/37857bd2e45380449a44db353371b359",
+            "raccoltoIl": "2026-10-07"
+          }
+        }
+      ],
+      "luoghiDiInteresse": []
     }
   ],
   "contacts": [
@@ -428,14 +483,6 @@
       "note": "Guida per il Parco Manuel Antonio (WhatsApp)"
     },
     {
-      "id": "guida-terraba",
-      "nome": "Jeffrey Villanueva",
-      "ruolo": "guida",
-      "telefono": "",
-      "url": "https://www.facebook.com/share/1Aye6nYhyF/",
-      "note": "Riferimento per Fiesta de los Diablitos e tour del cacao a Térraba — da contattare"
-    },
-    {
       "id": "guida-arenal-mistico",
       "nome": "Mistico Hanging Bridges — guida Raul Jose",
       "ruolo": "guida",
@@ -450,13 +497,6 @@
       "note": "Contattabile anche via messaggi dell'app Booking.com"
     },
     {
-      "id": "str-villa-prats",
-      "nome": "Hotel Villa Prats",
-      "ruolo": "struttura",
-      "telefono": "+506 2777 5391",
-      "note": null
-    },
-    {
       "id": "str-tico-gringo",
       "nome": "Cabañas Tico Gringo",
       "ruolo": "struttura",
@@ -464,60 +504,52 @@
       "note": null
     },
     {
-      "id": "str-elements",
-      "nome": "The Elements Costa Rica Nature Lodges",
+      "id": "str-la-parcela",
+      "nome": "Cabinas La Parcela",
       "ruolo": "struttura",
-      "telefono": "+506 8874 3444",
+      "telefono": "+506 8438 5451",
+      "url": null,
       "note": null
     },
     {
-      "id": "str-nani-house",
-      "nome": "Nani House",
+      "id": "str-wide-mouth-frog",
+      "nome": "Wide Mouth Frog Quepos",
       "ruolo": "struttura",
-      "telefono": "+506 6057 4185",
+      "telefono": "+506 2777 2798",
+      "url": null,
       "note": null
     },
     {
-      "id": "str-canon-vieja",
-      "nome": "Cañon de la Vieja Lodge",
+      "id": "str-london-cabin",
+      "nome": "London Themed Cabin (host Amor Mio Cabañas)",
       "ruolo": "struttura",
-      "telefono": "+506 8354 4541",
+      "telefono": "+506 6101 9022",
+      "url": null,
       "note": null
     },
     {
-      "id": "str-campo-verde",
-      "nome": "Hotel Campo Verde",
+      "id": "str-xilopalo",
+      "nome": "Arenal Xilopalo",
       "ruolo": "struttura",
-      "telefono": "+506 2479 1080",
+      "telefono": "+506 2479 7207",
+      "url": null,
       "note": null
     },
     {
-      "id": "str-refugio-verde",
-      "nome": "Cabañas Refugio Verde Monteverde",
-      "ruolo": "struttura",
-      "telefono": "+506 8634 0734",
-      "note": null
+      "id": "tour-pacheco",
+      "nome": "Pacheco Tours (Corcovado)",
+      "ruolo": "guida",
+      "telefono": "+506 8906 2002",
+      "url": null,
+      "note": "Fornitore del tour GetYourGuide GYGRFQAA877K del 28/12"
     },
     {
-      "id": "str-blue-morpho",
-      "nome": "Blue Morpho Lodge & Spa",
-      "ruolo": "struttura",
-      "telefono": "+506 8473 9334",
-      "note": null
-    },
-    {
-      "id": "str-costa-papito",
-      "nome": "Hotel La Costa de Papito",
-      "ruolo": "struttura",
-      "telefono": "+506 2750 0080",
-      "note": null
-    },
-    {
-      "id": "str-kaeli",
-      "nome": "3 Min from SJO airport Kaeli",
-      "ruolo": "struttura",
-      "telefono": "+506 8889 8578",
-      "note": null
+      "id": "tour-sierpexplorer",
+      "nome": "SierpeXplorer (barca Sierpe → Drake)",
+      "ruolo": "altro",
+      "telefono": null,
+      "url": "https://sierpexplorer.com",
+      "note": "info@sierpexplorer.com — prenotazione 20260140 del 27/12"
     }
   ],
   "lodgings": [
@@ -540,165 +572,151 @@
       }
     },
     {
-      "id": "lod-manuel-antonio",
-      "nome": "Hotel Villa Prats",
-      "placeId": "manuel-antonio",
-      "indirizzo": "Beach Trail, Manuel Antonio (vicino al Parco Nazionale)",
-      "statoPrenotazione": "confermato",
-      "riferimentoPrenotazione": "Booking.com 6738998442",
-      "contattoIds": [
-        "str-villa-prats"
-      ],
-      "note": "Notte del 27/12. Check-in 15:00–21:00, check-out 06:00–11:00. Monolocale standard, colazione inclusa. US$180,80 (carta o contanti). Cancellazione gratuita fino al 25/12"
-    },
-    {
       "id": "lod-drake",
       "nome": "Cabañas Tico Gringo",
       "placeId": "drake-bay",
       "indirizzo": "100 m a sud della Ferreteria Murillo, camino a Los Planes, Bahía Drake",
       "statoPrenotazione": "confermato",
-      "riferimentoPrenotazione": "Booking.com 6025878145",
+      "riferimentoPrenotazione": "Booking.com 6484081188",
       "contattoIds": [
         "str-tico-gringo"
       ],
-      "note": "Notti 28 e 29/12. Check-in 12:00–17:00, check-out 06:00–09:00. Appartamento con balcone, pasti non inclusi. US$197,10 SOLO IN CONTANTI — a Drake non c'è bancomat: prelevare prima. Comunicare l'orario di arrivo. Cancellazione gratuita fino al 20/12",
+      "note": "Notti 27 e 28/12. Check-in 12:00–17:00 (richiesta di arrivo dopo le 17 rifiutata: la struttura ha scritto che vi aspetta in spiaggia), check-out 06:00–09:00. Appartamento intero. US$242,30 SOLO IN CONTANTI — a Drake non c'è bancomat: prelevare prima. Cancellazione gratuita fino al 19/12. Verificato su Booking/Airbnb il 29/11/2026.",
       "pagamento": {
         "tipo": "contanti",
-        "importo": 197.1,
+        "importo": 242.3,
         "valuta": "USD",
         "nota": "A Drake non c'è bancomat: prelevare prima"
       }
     },
     {
       "id": "lod-dominicalito",
-      "nome": "The Elements Costa Rica Nature Lodges",
+      "nome": "Cabinas La Parcela",
       "placeId": "dominical-uvita",
-      "indirizzo": "1700 m lungo La Carretera Ceiba, 11909 Platanillo",
+      "indirizzo": "Calle Punta Dominicalito, 60504 Dominicalito",
       "statoPrenotazione": "confermato",
-      "riferimentoPrenotazione": "Booking.com 5015447669",
+      "riferimentoPrenotazione": "Booking.com 6038516800",
       "contattoIds": [
-        "str-elements"
+        "str-la-parcela"
       ],
-      "note": "Notte del 30/12, a Platanillo (entroterra di Dominical). Check-in 14:00–18:00, check-out entro le 10:00. 2 appartamenti con 1 camera, vista montagna, pasti non inclusi. US$178,54 (solo carta). Indicazioni d'accesso via SMS. Comunicare l'orario di arrivo. Cancellazione gratuita fino al 28/12",
+      "note": "Notte del 29/12. Check-in 15:00–21:00 (arrivo tra le 19 e le 20 approvato dalla struttura), check-out 07:00–12:00. Camera con 2 letti matrimoniali. US$113 con carta. Cancellazione gratuita fino al 23/12. Verificato su Booking/Airbnb il 29/11/2026.",
       "pagamento": {
         "tipo": "solo_carta",
-        "importo": 178.54,
+        "importo": 113,
         "valuta": "USD"
       }
     },
     {
-      "id": "lod-monteverde",
-      "nome": "Cabañas Refugio Verde Monteverde",
-      "placeId": "monteverde",
-      "indirizzo": "Calle Los Camachos, 60109 Monteverde",
+      "id": "lod-manuel-antonio",
+      "nome": "Wide Mouth Frog Quepos",
+      "placeId": "manuel-antonio",
+      "indirizzo": "Avenida Central, 100 m a est del Banco de Costa Rica, Quepos (Manuel Antonio)",
       "statoPrenotazione": "confermato",
-      "riferimentoPrenotazione": "Booking.com 5287733211",
+      "riferimentoPrenotazione": "Booking.com 5834966041",
       "contattoIds": [
-        "str-refugio-verde"
+        "str-wide-mouth-frog"
       ],
-      "note": "Notte del 04/01. Check-in 15:00–22:00, check-out 07:00–10:00. Suite familiare, pasti non inclusi. US$209,60 da pagare in struttura (solo carta, niente contanti). Indicazioni d'accesso via SMS. Comunicare l'orario di arrivo. Cancellazione gratuita fino al 13/12",
+      "note": "Notte del 30/12. Check-in 15:00–22:00, check-out 07:00–11:00. Camera Superior, colazione inclusa. US$219,45 con carta. Cancellazione gratuita fino al 15/12. Verificato su Booking/Airbnb il 29/11/2026.",
       "pagamento": {
         "tipo": "solo_carta",
-        "importo": 209.6,
-        "valuta": "USD",
-        "nota": "Da pagare in struttura"
-      }
-    },
-    {
-      "id": "lod-fortuna",
-      "nome": "Hotel Campo Verde",
-      "placeId": "la-fortuna",
-      "indirizzo": "La Fortuna, San Carlos",
-      "statoPrenotazione": "confermato",
-      "riferimentoPrenotazione": "Booking.com 6888019449",
-      "contattoIds": [
-        "str-campo-verde"
-      ],
-      "note": "Notti 02 e 03/01. Check-in 14:00–21:00, check-out 08:00–12:00. Junior Suite, colazione inclusa. US$372,43 addebitati dalla struttura nei 7 giorni prima dell'arrivo (carta o contanti). Cancellazione gratuita fino al 25/12"
-    },
-    {
-      "id": "lod-bajos-del-toro",
-      "nome": "Blue Morpho Lodge & Spa",
-      "placeId": "bajos-del-toro",
-      "indirizzo": "100 m a nord della plaza de deportes, 21203 Bajos del Toro",
-      "statoPrenotazione": "confermato",
-      "riferimentoPrenotazione": "Booking.com 5939751003",
-      "contattoIds": [
-        "str-blue-morpho"
-      ],
-      "note": "Notte del 05/01. Check-in 15:00–18:00, check-out 08:00–11:00. Camera quadrupla standard, colazione inclusa. US$220,35 (niente contanti). Cancellazione gratuita fino alle 18:00 del 05/01",
-      "pagamento": {
-        "tipo": "solo_carta",
-        "importo": 220.35,
+        "importo": 219.45,
         "valuta": "USD"
       }
     },
     {
       "id": "lod-capodanno",
-      "nome": "Nani House",
+      "nome": "London Themed Cabin",
       "placeId": "montezuma",
-      "indirizzo": "Nani's House, 60111 Montezuma",
+      "indirizzo": "C. Alvaro Mora, Santa Teresa (Puntarenas)",
       "statoPrenotazione": "confermato",
-      "riferimentoPrenotazione": "Booking.com 6259644671",
+      "riferimentoPrenotazione": "Airbnb HMQR5TD3P5",
       "contattoIds": [
-        "str-nani-house"
+        "str-london-cabin"
       ],
-      "note": "Notte del 31/12. Check-in dalle 15:00, check-out 10:00–11:00. Casa con 1 camera da letto, colazione inclusa. US$131,36 addebitati da Booking.com. Chiavi in cassaforte sul posto: il codice arriva dopo il pagamento. Deposito cauzionale US$70 in contanti all'arrivo, restituito al check-out. Comunicare l'orario di arrivo. Cancellazione gratuita fino al 23/12",
-      "pagamento": {
-        "tipo": "deposito_contanti",
-        "importo": 70,
-        "valuta": "USD",
-        "nota": "All'arrivo; il soggiorno è pagato con carta su Booking"
-      }
+      "note": "Notte del 31/12, Capodanno. Casa intera per 4, host Amor Mio Cabañas. Check-in dopo le 15:00, check-out entro le 11:00. 185,29 € con Apple Pay, addebito automatico il 22/12. Cancellazione gratuita fino alle 15:00 del 30/12. Nani House è cancellata. Verificato su Booking/Airbnb il 29/11/2026."
     },
     {
       "id": "lod-curubande",
-      "nome": "Cañon de la Vieja Lodge",
+      "nome": "Airbnb a Curubandé (prenotato da un compagno)",
       "placeId": "curubande",
-      "indirizzo": "18 km dall'aeroporto di Liberia, strada per il Parque Nacional Rincón de la Vieja",
+      "indirizzo": null,
       "statoPrenotazione": "confermato",
-      "riferimentoPrenotazione": "Booking.com 6247946869",
+      "riferimentoPrenotazione": "Airbnb, prenotazione di un compagno",
+      "contattoIds": [],
+      "note": "Notte del 02/01. Prenotato da un compagno (mail del 19/10): indirizzo, check-in e cancellazione da farseli mandare da chi ha prenotato. Cañon de la Vieja è cancellato su Booking. Arrivo previsto verso le 19:15, col buio."
+    },
+    {
+      "id": "lod-fortuna",
+      "nome": "Arenal Xilopalo",
+      "placeId": "la-fortuna",
+      "indirizzo": "La Fortuna, San Carlos",
+      "statoPrenotazione": "confermato",
+      "riferimentoPrenotazione": "Booking.com 5212836433",
       "contattoIds": [
-        "str-canon-vieja"
+        "str-xilopalo"
       ],
-      "note": "Notte del 01/01. Check-in 14:00–20:00 (dopo le 20:00 chiavi alla guardia all'ingresso), check-out 06:00–12:00. Camera Superior con 2 letti matrimoniali. US$218,15 addebitati dalla struttura nei 2 giorni prima dell'arrivo (solo carta, niente contanti). Pranzo US$15 e cena US$18 a persona. Documento e carta di credito al check-in. Cancellazione gratuita fino al 29/12",
+      "note": "Notte del 04/01. Camera Superior con 2 letti matrimoniali, colazione inclusa. Check-in tardivo possibile fino alle 20:00. US$112,53 con carta. Cancellazione gratuita fino al 02/01. Campo Verde è cancellato. Verificato su Booking/Airbnb il 29/11/2026.",
       "pagamento": {
         "tipo": "solo_carta",
-        "importo": 218.15,
-        "valuta": "USD",
-        "nota": "Addebitati dalla struttura nei 2 giorni prima dell'arrivo"
+        "importo": 112.53,
+        "valuta": "USD"
       }
     },
     {
-      "id": "lod-puerto-viejo",
-      "nome": "Hotel La Costa de Papito",
-      "placeId": "puerto-viejo",
-      "indirizzo": "70304 Puerto Viejo de Talamanca",
-      "statoPrenotazione": "confermato",
-      "riferimentoPrenotazione": "Booking.com 5797801432",
-      "contattoIds": [
-        "str-costa-papito"
-      ],
-      "note": "Notti 06 e 07/01. Check-in 14:00–22:00, check-out entro le 11:00. Bungalow con 2 camere da letto, colazione inclusa. US$373,63 addebitati dalla struttura nei 30 giorni prima dell'arrivo (carta o contanti). Comunicare l'orario di arrivo. Cancellazione gratuita fino al 06/12"
+      "id": "lod-bajos-del-toro",
+      "nome": "Bajos del Toro — da prenotare",
+      "placeId": "bajos-del-toro",
+      "indirizzo": null,
+      "statoPrenotazione": "da_prenotare",
+      "riferimentoPrenotazione": null,
+      "contattoIds": [],
+      "note": "Notte del 05/01 scoperta: Blue Morpho (5939751003) risulta cancellato su Booking al 29/11 e non ha più camere. Proposta: Alojamiento con lago privado en Bajos del Toro, casa intera con 4 camere, US$167,81, check-in fino alle 23:00, cancellazione gratuita fino al 30/12 (solo 15 recensioni, 1 bagno). Arrivo previsto verso le 17:00."
     },
     {
       "id": "lod-sjo-2",
-      "nome": "3 Min from SJO airport Kaeli",
+      "nome": "Condominio Novatriana - SJO Airport",
       "placeId": "sjo-alajuela",
-      "indirizzo": "Invu Las Cañas I, urbanización Santa Elena casa 26, 20109 Alajuela",
+      "indirizzo": "Condominio Novatriana, Urbanización Melissa, 20101 Alajuela",
       "statoPrenotazione": "confermato",
-      "riferimentoPrenotazione": "Booking.com 5797882574",
-      "contattoIds": [
-        "str-kaeli"
-      ],
-      "note": "Notte dell'08/01. Check-in 15:00–24:00, check-out entro le 11:00 (auto da riconsegnare all'aeroporto alle 05:00 del 09/01). Casa con 2 camere da letto, pasti non inclusi. US$141,25 SOLO IN CONTANTI (USD) o PayPal: il codice della cassetta chiavi arriva dopo il pagamento. Cancellazione gratuita fino al 02/01",
+      "riferimentoPrenotazione": "Booking.com 5384530757",
+      "contattoIds": [],
+      "note": "Notte dell'08/01. Appartamento intero. Check-in dalle 15:00, check-out entro le 11:00. US$151,36 da pagare online su Booking (al 29/11 non ancora pagato). Cancellazione gratuita fino a 7 giorni prima dell'arrivo (01/01). L'auto si riconsegna la sera dell'08/01: per l'aeroporto alle 05:00 serve taxi o navetta. Kaeli è cancellato. Verificato su Booking/Airbnb il 29/11/2026.",
       "pagamento": {
-        "tipo": "contanti",
-        "importo": 141.25,
+        "tipo": "solo_carta",
+        "importo": 151.36,
         "valuta": "USD",
-        "alternativa": "PayPal",
-        "nota": "Pagare prima dell'arrivo per ricevere il codice della cassetta chiavi"
+        "nota": "Online su Booking, prima dell'arrivo"
       }
+    },
+    {
+      "id": "lod-tamarindo",
+      "nome": "Airbnb a Tamarindo (prenotato da un compagno)",
+      "placeId": "tamarindo",
+      "indirizzo": null,
+      "statoPrenotazione": "confermato",
+      "riferimentoPrenotazione": "Airbnb, prenotazione di un compagno",
+      "contattoIds": [],
+      "note": "Notte dell'01/01. Stanza prenotata da un compagno (mail del 19/10): indirizzo, check-in e cancellazione da farseli mandare da chi ha prenotato. Arrivo previsto verso le 21:00, quindi serve un check-in serale."
+    },
+    {
+      "id": "lod-rio-celeste",
+      "nome": "Rio Celeste / Bijagua — da prenotare",
+      "placeId": "rio-celeste",
+      "indirizzo": null,
+      "statoPrenotazione": "da_prenotare",
+      "riferimentoPrenotazione": null,
+      "contattoIds": [],
+      "note": "Notte del 03/01: ancora nessuna prenotazione (verifica del 29/11). Proposta: Cabinas Cascada Rio Celeste (8,9 su 296), a 800 m dal parco, 2 camere matrimoniali a US$124,30 in totale con colazione. Check-in 13:00–20:00: lasciare Curubandé entro le 17:30. Cancellazione gratuita fino al 26/12."
+    },
+    {
+      "id": "lod-turrialba",
+      "nome": "Turrialba — da prenotare",
+      "placeId": "turrialba",
+      "indirizzo": null,
+      "statoPrenotazione": "da_prenotare",
+      "riferimentoPrenotazione": null,
+      "contattoIds": [],
+      "note": "Notti 06 e 07/01: ancora nessuna prenotazione (verifica del 29/11). Proposta: Casa Kiv Turrialba Centro, appartamento con 2 camere e 2 bagni, US$264,42 per 2 notti, check-in dalle 15:00 senza orario di chiusura, cancellazione gratuita fino al 29/12. Il 06/01 l'arrivo è col buio (~20:00); il 07/01 c'è il rafting sul Pacuare."
     }
   ],
   "days": [
@@ -711,18 +729,16 @@
       ],
       "lodgingId": "lod-sjo-1",
       "contattoIds": [],
-      "note": "Giornata di solo trasferimento: tre voli e tre fusi orari. Gli orari dei voli sono nell'ora locale di ciascun aeroporto.",
       "activities": [
         {
           "id": "d1-a1",
-          "oraInizio": "06:05",
+          "oraInizio": "06:00",
           "oraFine": "07:55",
-          "titolo": "Volo BLQ → CDG — Delta 8473 (operato da Air France)",
+          "titolo": "Volo BLQ → CDG — Delta 8473 (Air France AF1029)",
           "tipo": "volo",
           "placeId": null,
-          "note": "Orari in ora locale italiana/francese (CET)",
-          "statoPrenotazione": "confermato",
-          "riferimentoPrenotazione": null
+          "note": "Orari in ora locale italiana/francese",
+          "statoPrenotazione": "confermato"
         },
         {
           "id": "d1-a2",
@@ -731,9 +747,8 @@
           "titolo": "Volo CDG → ATL — Delta 83",
           "tipo": "volo",
           "placeId": null,
-          "note": "Partenza CET, arrivo ora locale di Atlanta (EST). Transito USA: ESTA obbligatorio.",
-          "statoPrenotazione": "confermato",
-          "riferimentoPrenotazione": null
+          "note": "Controlli USA con ESTA ad Atlanta, scalo 5h40",
+          "statoPrenotazione": "confermato"
         },
         {
           "id": "d1-a3",
@@ -742,26 +757,25 @@
           "titolo": "Volo ATL → SJO — Delta 1931",
           "tipo": "volo",
           "placeId": "sjo-alajuela",
-          "note": "Arrivo alle 22:15 ora locale del Costa Rica",
-          "statoPrenotazione": "confermato",
-          "riferimentoPrenotazione": null
+          "note": "Arrivo in ora locale del Costa Rica",
+          "statoPrenotazione": "confermato"
         },
         {
           "id": "d1-a4",
-          "oraInizio": "22:30",
+          "oraInizio": null,
           "oraFine": null,
-          "titolo": "Ritiro auto a noleggio — AVIS aeroporto SJO",
+          "titolo": "Immigrazione e bagagli a SJO (~45')",
           "tipo": "logistica",
           "placeId": "sjo-alajuela",
-          "note": "Nissan X-Trail e-Power o simile. 3 conducenti aggiuntivi da pagare al ritiro",
-          "statoPrenotazione": "confermato",
+          "note": null,
+          "statoPrenotazione": "non_richiesta",
           "riferimentoPrenotazione": null
         },
         {
           "id": "d1-a5",
           "oraInizio": null,
           "oraFine": null,
-          "titolo": "Trasferimento in alloggio zona Alajuela",
+          "titolo": "Transfer all'Hilton (~15'), in camera verso le 23:15",
           "tipo": "spostamento",
           "placeId": "sjo-alajuela",
           "note": null,
@@ -769,86 +783,157 @@
           "riferimentoPrenotazione": null
         }
       ],
-      "numero": 1
+      "numero": 1,
+      "note": "Nessun ritiro auto stasera: l'auto si prende domani mattina alle 08:30."
     },
     {
       "data": "2026-12-27",
-      "titolo": "Verso Manuel Antonio",
+      "titolo": "Verso Bahía Drake via Uvita e Sierpe",
       "stato": "confermato",
       "placeIds": [
-        "manuel-antonio"
+        "sjo-alajuela",
+        "dominical-uvita",
+        "sierpe",
+        "drake-bay"
       ],
-      "lodgingId": "lod-manuel-antonio",
+      "lodgingId": "lod-drake",
       "contattoIds": [
-        "guida-manuel-antonio"
+        "tour-sierpexplorer"
       ],
       "activities": [
         {
           "id": "d2-a1",
-          "oraInizio": null,
+          "oraInizio": "08:00",
           "oraFine": null,
-          "titolo": "SJO → Manuel Antonio (≈160 km, 2h40)",
-          "tipo": "spostamento",
-          "placeId": "manuel-antonio",
+          "titolo": "Colazione e partenza con calma",
+          "tipo": "pasto",
+          "placeId": "sjo-alajuela",
           "note": null,
           "statoPrenotazione": "non_richiesta",
           "riferimentoPrenotazione": null
         },
         {
           "id": "d2-a2",
+          "oraInizio": "08:30",
+          "oraFine": null,
+          "titolo": "Ritiro auto AVIS in aeroporto (navetta, contratto, 3 guidatori aggiuntivi, ~1h)",
+          "tipo": "logistica",
+          "placeId": "sjo-alajuela",
+          "note": "Mitsubishi Montero o simile",
+          "statoPrenotazione": "confermato"
+        },
+        {
+          "id": "d2-a3",
+          "oraInizio": "09:30",
+          "oraFine": "13:00",
+          "titolo": "Guida SJO → Uvita (~190 km, ~3h30)",
+          "tipo": "spostamento",
+          "placeId": "dominical-uvita",
+          "note": null,
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d2-a4",
           "oraInizio": null,
           "oraFine": null,
-          "titolo": "Parco Nazionale Manuel Antonio",
+          "titolo": "Dominical(ito) / Marino Ballena e pranzo — Spiaggia Matapalo (~1h30)",
           "tipo": "visita",
-          "placeId": "manuel-antonio",
-          "note": "Ingresso da prenotare online (SINAC). Verificare il giorno di chiusura settimanale",
-          "statoPrenotazione": "da_prenotare",
+          "placeId": "dominical-uvita",
+          "note": "Proposta: pranzo veloce a Uvita (~45') e niente Matapalo, per arrivare a Sierpe verso le 15:00. Matapalo e Ballena si recuperano il 30/12",
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d2-a5",
+          "oraInizio": null,
+          "oraFine": "15:30",
+          "titolo": "Guida Uvita → Sierpe (~55 km, ~1h10) e parcheggio custodito",
+          "tipo": "spostamento",
+          "placeId": "sierpe",
+          "note": "SierpeXplorer chiede di presentarsi 30' prima della barca: con l'arrivo previsto alle ~15:40 il margine è già negativo, accorciare le tappe del mattino",
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d2-a6",
+          "oraInizio": "16:00",
+          "oraFine": "17:15",
+          "titolo": "Barca Sierpe → Bahía Drake (1h15)",
+          "tipo": "traghetto",
+          "placeId": "drake-bay",
+          "note": "Solo andata, 4 persone, US$100 già pagati. Presentarsi alle 15:30. Tico Gringo accetta arrivi entro le 17 e ha scritto che vi aspetta in spiaggia",
+          "statoPrenotazione": "confermato",
+          "riferimentoPrenotazione": "SierpeXplorer 20260140"
+        },
+        {
+          "id": "d2-a7",
+          "oraInizio": null,
+          "oraFine": null,
+          "titolo": "Check-in a Bahía Drake",
+          "tipo": "logistica",
+          "placeId": "drake-bay",
+          "note": null,
+          "statoPrenotazione": "non_richiesta",
           "riferimentoPrenotazione": null
         }
       ],
-      "numero": 2
+      "numero": 2,
+      "note": "270 km, 5–7 ore. La barca delle 16:00 decide tutta la giornata."
     },
     {
       "data": "2026-12-28",
-      "titolo": "Verso la Penisola di Osa: Bahía Drake",
+      "titolo": "Corcovado e bioluminescenza",
       "stato": "confermato",
       "placeIds": [
-        "sierpe",
         "drake-bay"
       ],
       "lodgingId": "lod-drake",
-      "contattoIds": [],
+      "contattoIds": [
+        "tour-pacheco"
+      ],
       "activities": [
         {
           "id": "d3-a1",
-          "oraInizio": null,
+          "oraInizio": "05:00",
           "oraFine": null,
-          "titolo": "Manuel Antonio → Sierpe (≈125 km, 2h)",
-          "tipo": "spostamento",
-          "placeId": "sierpe",
-          "note": "Tappa a Dominical solo se gli orari della barca lo permettono",
+          "titolo": "Sveglia presto e colazione (~30')",
+          "tipo": "pasto",
+          "placeId": "drake-bay",
+          "note": null,
           "statoPrenotazione": "non_richiesta",
           "riferimentoPrenotazione": null
         },
         {
           "id": "d3-a2",
-          "oraInizio": null,
-          "oraFine": null,
-          "titolo": "Barca Sierpe → Bahía Drake (1–1,5h)",
-          "tipo": "traghetto",
+          "oraInizio": "06:00",
+          "oraFine": "14:00",
+          "titolo": "Tour Corcovado: Stazione Sirena con guida, barca e pranzo",
+          "tipo": "tour",
           "placeId": "drake-bay",
-          "note": "Poche partenze al giorno: verificare l'orario e prenotare. Auto in parcheggio custodito a Sierpe",
-          "statoPrenotazione": "da_prenotare",
-          "riferimentoPrenotazione": null
+          "note": "Ritrovo alle 05:50 al Rancho Corcovado Lodge. Non rimborsabile. Servono nome e numero di passaporto di tutti e 4 per gli ingressi; portare foto del passaporto e borraccia (vietati cibo e plastica). Fine prevista verso le 14:00",
+          "statoPrenotazione": "confermato",
+          "riferimentoPrenotazione": "GetYourGuide GYGRFQAA877K"
         },
         {
           "id": "d3-a3",
           "oraInizio": null,
           "oraFine": null,
-          "titolo": "Tour del plancton bioluminescente",
+          "titolo": "Riposo (~3h)",
+          "tipo": "relax",
+          "placeId": "drake-bay",
+          "note": null,
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d3-a4",
+          "oraInizio": "19:00",
+          "oraFine": null,
+          "titolo": "Tour della bioluminescenza (~2h)",
           "tipo": "tour",
           "placeId": "drake-bay",
-          "note": "Scegliere il turno più presto dopo il tramonto (cielo più buio). Torce spente",
+          "note": "Torce spente durante il tour",
           "statoPrenotazione": "da_prenotare",
           "riferimentoPrenotazione": null
         }
@@ -857,23 +942,24 @@
     },
     {
       "data": "2026-12-29",
-      "titolo": "Isla del Caño o Corcovado",
+      "titolo": "Isla del Caño e rientro a Dominical",
       "stato": "confermato",
       "placeIds": [
-        "drake-bay"
+        "drake-bay",
+        "sierpe",
+        "dominical-uvita"
       ],
-      "lodgingId": "lod-drake",
+      "lodgingId": "lod-dominicalito",
       "contattoIds": [],
-      "note": "Un solo giorno pieno a Drake: da scegliere tra Isla del Caño e Corcovado.",
       "activities": [
         {
           "id": "d4-a1",
-          "oraInizio": null,
-          "oraFine": null,
-          "titolo": "Tour Isla del Caño: snorkeling e kayak",
+          "oraInizio": "07:15",
+          "oraFine": "13:30",
+          "titolo": "Tour Isla del Caño con snorkeling (~6h)",
           "tipo": "tour",
           "placeId": "drake-bay",
-          "note": "Ingressi giornalieri limitati: prenotare con anticipo",
+          "note": "Ingressi giornalieri limitati: da prenotare",
           "statoPrenotazione": "da_prenotare",
           "riferimentoPrenotazione": null
         },
@@ -881,61 +967,80 @@
           "id": "d4-a2",
           "oraInizio": null,
           "oraFine": null,
-          "titolo": "In alternativa: Parco Corcovado con guida",
-          "tipo": "tour",
+          "titolo": "Pranzo a Drake (~45')",
+          "tipo": "pasto",
           "placeId": "drake-bay",
-          "note": "Guida obbligatoria. Caño e Corcovado non stanno nello stesso giorno: scegliere o aggiungere una notte",
-          "statoPrenotazione": "proposta",
+          "note": null,
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d4-a3",
+          "oraInizio": "14:30",
+          "oraFine": "15:45",
+          "titolo": "Barca Bahía Drake → Sierpe (1h15) e recupero auto",
+          "tipo": "traghetto",
+          "placeId": "sierpe",
+          "note": "Da prenotare: la barca SierpeXplorer del 27/12 è solo andata",
+          "statoPrenotazione": "da_prenotare",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d4-a4",
+          "oraInizio": null,
+          "oraFine": "18:00",
+          "titolo": "Guida Sierpe → Dominical / Uvita (75 km, 2h)",
+          "tipo": "spostamento",
+          "placeId": "dominical-uvita",
+          "note": "⚠️ Ultimo tratto col buio: tramonto ~17:30",
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d4-a5",
+          "oraInizio": null,
+          "oraFine": null,
+          "titolo": "Check-in a Cabinas La Parcela e cena a Dominicalito",
+          "tipo": "pasto",
+          "placeId": "dominical-uvita",
+          "note": null,
+          "statoPrenotazione": "non_richiesta",
           "riferimentoPrenotazione": null
         }
       ],
-      "numero": 4
+      "numero": 4,
+      "note": "75 km, 2 ore."
     },
     {
       "data": "2026-12-30",
-      "titolo": "Diablitos a Boruca/Térraba e Dominicalito",
+      "titolo": "Uvita, Dominical e surf, poi Manuel Antonio",
       "stato": "confermato",
       "placeIds": [
-        "drake-bay",
-        "sierpe",
-        "terraba",
-        "dominical-uvita"
+        "dominical-uvita",
+        "manuel-antonio"
       ],
-      "lodgingId": "lod-dominicalito",
-      "contattoIds": [
-        "guida-terraba"
-      ],
+      "lodgingId": "lod-manuel-antonio",
+      "contattoIds": [],
       "activities": [
         {
           "id": "d5-a1",
           "oraInizio": null,
           "oraFine": null,
-          "titolo": "Barca Bahía Drake → Sierpe",
-          "tipo": "traghetto",
-          "placeId": "sierpe",
-          "note": "Prendere la prima barca del mattino",
-          "statoPrenotazione": "da_prenotare",
+          "titolo": "Colazione e check-out (~1h)",
+          "tipo": "pasto",
+          "placeId": "dominical-uvita",
+          "note": null,
+          "statoPrenotazione": "non_richiesta",
           "riferimentoPrenotazione": null
         },
         {
           "id": "d5-a2",
           "oraInizio": null,
           "oraFine": null,
-          "titolo": "Fiesta de los Diablitos / tour del cacao a Boruca o Térraba",
-          "tipo": "visita",
-          "placeId": "terraba",
-          "note": "La festa di Boruca inizia alla mezzanotte tra 30 e 31: chiedere a Jeffrey cosa si vede di giorno",
-          "statoPrenotazione": "da_prenotare",
-          "riferimentoPrenotazione": null
-        },
-        {
-          "id": "d5-a5",
-          "oraInizio": null,
-          "oraFine": null,
-          "titolo": "Sosta a Uvita: la spiaggia che entra nel mare (Parco Marino Ballena)",
+          "titolo": "Uvita (~1h30) e Dominical(ito) — Spiaggia Matapalo (~1h)",
           "tipo": "visita",
           "placeId": "dominical-uvita",
-          "note": "Con la bassa marea",
+          "note": null,
           "statoPrenotazione": "non_richiesta",
           "riferimentoPrenotazione": null
         },
@@ -943,8 +1048,8 @@
           "id": "d5-a3",
           "oraInizio": null,
           "oraFine": null,
-          "titolo": "Verso Dominicalito (km da ricalcolare)",
-          "tipo": "spostamento",
+          "titolo": "Pranzo (~1h)",
+          "tipo": "pasto",
           "placeId": "dominical-uvita",
           "note": null,
           "statoPrenotazione": "non_richiesta",
@@ -954,9 +1059,31 @@
           "id": "d5-a4",
           "oraInizio": null,
           "oraFine": null,
-          "titolo": "Spiaggia di Dominicalito",
+          "titolo": "Surf (~2h)",
           "tipo": "relax",
           "placeId": "dominical-uvita",
+          "note": null,
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d5-a5",
+          "oraInizio": null,
+          "oraFine": "16:30",
+          "titolo": "Guida verso Manuel Antonio (~55 km, ~1h10)",
+          "tipo": "spostamento",
+          "placeId": "manuel-antonio",
+          "note": null,
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d5-a6",
+          "oraInizio": null,
+          "oraFine": null,
+          "titolo": "Check-in al Wide Mouth Frog (Quepos) e cena",
+          "tipo": "pasto",
+          "placeId": "manuel-antonio",
           "note": null,
           "statoPrenotazione": "non_richiesta",
           "riferimentoPrenotazione": null
@@ -966,10 +1093,12 @@
     },
     {
       "data": "2026-12-31",
-      "titolo": "Traghetto per la penisola e Capodanno",
+      "titolo": "Manuel Antonio, traghetto e Capodanno",
       "stato": "confermato",
       "placeIds": [
-        "dominical-uvita",
+        "manuel-antonio",
+        "puntarenas",
+        "paquera",
         "montezuma"
       ],
       "lodgingId": "lod-capodanno",
@@ -977,42 +1106,75 @@
       "activities": [
         {
           "id": "d6-a1",
-          "oraInizio": null,
-          "oraFine": null,
-          "titolo": "Dominicalito → Puntarenas (~3h)",
-          "tipo": "spostamento",
-          "placeId": null,
-          "note": null,
-          "statoPrenotazione": "non_richiesta",
+          "oraInizio": "08:00",
+          "oraFine": "11:00",
+          "titolo": "Visita Parco Manuel Antonio (3h, biglietto ~US$65)",
+          "tipo": "visita",
+          "placeId": "manuel-antonio",
+          "note": "Ingresso da prenotare online (SINAC)",
+          "statoPrenotazione": "da_prenotare",
           "riferimentoPrenotazione": null
         },
         {
           "id": "d6-a2",
           "oraInizio": null,
-          "oraFine": null,
-          "titolo": "Traghetto Puntarenas → Paquera con auto (Naviera Tambor, ~1h10)",
-          "tipo": "traghetto",
-          "placeId": null,
-          "note": "31€ auto + 4 persone. A Capodanno c'è coda: prenotare",
-          "statoPrenotazione": "da_prenotare",
+          "oraFine": "14:00",
+          "titolo": "Guida Manuel Antonio → Puntarenas (~3h)",
+          "tipo": "spostamento",
+          "placeId": "puntarenas",
+          "note": null,
+          "statoPrenotazione": "non_richiesta",
           "riferimentoPrenotazione": null
         },
         {
           "id": "d6-a3",
           "oraInizio": null,
           "oraFine": null,
-          "titolo": "Paquera → Montezuma (~45 min) / Santa Teresa (~1h15)",
-          "tipo": "spostamento",
-          "placeId": "montezuma",
+          "titolo": "Attesa e imbarco (~45')",
+          "tipo": "logistica",
+          "placeId": "puntarenas",
           "note": null,
           "statoPrenotazione": "non_richiesta",
           "riferimentoPrenotazione": null
         },
         {
           "id": "d6-a4",
+          "oraInizio": "15:00",
+          "oraFine": "16:30",
+          "titolo": "Traghetto Puntarenas → Paquera con auto (1h30, 31€ per 4 persone)",
+          "tipo": "traghetto",
+          "placeId": "paquera",
+          "note": "Naviera Tambor: da prenotare, a Capodanno c'è coda",
+          "statoPrenotazione": "da_prenotare",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d6-a5",
           "oraInizio": null,
           "oraFine": null,
-          "titolo": "Capodanno: festa in spiaggia",
+          "titolo": "Da valutare: tramonto e bioluminescenza a Paquera (~2h)",
+          "tipo": "tour",
+          "placeId": "paquera",
+          "note": null,
+          "statoPrenotazione": "proposta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d6-a6",
+          "oraInizio": null,
+          "oraFine": "20:00",
+          "titolo": "Guida verso Montezuma / Santa Teresa (1h30)",
+          "tipo": "spostamento",
+          "placeId": "montezuma",
+          "note": "⚠️ Tutto il rientro col buio, la sera di Capodanno",
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d6-a7",
+          "oraInizio": null,
+          "oraFine": null,
+          "titolo": "Capodanno 🎆",
           "tipo": "relax",
           "placeId": "montezuma",
           "note": null,
@@ -1020,91 +1182,135 @@
           "riferimentoPrenotazione": null
         }
       ],
-      "note": "Isla Tortuga scartata: non ci sta nella giornata.",
-      "numero": 6
+      "numero": 6,
+      "note": "232 km, ~7 ore: è la giornata più piena del viaggio."
     },
     {
       "data": "2027-01-01",
-      "titolo": "Verso Guanacaste",
+      "titolo": "Santa Teresa e trasferimento a Tamarindo",
       "stato": "confermato",
       "placeIds": [
         "montezuma",
-        "curubande"
+        "tamarindo"
       ],
-      "lodgingId": "lod-curubande",
+      "lodgingId": "lod-tamarindo",
       "contattoIds": [],
       "activities": [
         {
           "id": "d7-a1",
           "oraInizio": null,
           "oraFine": null,
-          "titolo": "Penisola → ponte del Tempisque → Curubandé (~3h30–4h)",
-          "tipo": "spostamento",
-          "placeId": "curubande",
+          "titolo": "Sveglia con calma e colazione (~1h30)",
+          "tipo": "pasto",
+          "placeId": "montezuma",
           "note": null,
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d7-a2",
+          "oraInizio": null,
+          "oraFine": null,
+          "titolo": "Spiaggia a Santa Teresa (~3h)",
+          "tipo": "relax",
+          "placeId": "montezuma",
+          "note": null,
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d7-a3",
+          "oraInizio": null,
+          "oraFine": null,
+          "titolo": "Relax fino al tramonto (~17:15)",
+          "tipo": "relax",
+          "placeId": "montezuma",
+          "note": null,
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d7-a4",
+          "oraInizio": null,
+          "oraFine": "21:15",
+          "titolo": "Trasferimento a Tamarindo (4h)",
+          "tipo": "spostamento",
+          "placeId": "tamarindo",
+          "note": "⚠️ Quasi 4h di guida col buio",
           "statoPrenotazione": "non_richiesta",
           "riferimentoPrenotazione": null
         }
       ],
-      "note": "Giornata leggera dopo Capodanno.",
-      "numero": 7
+      "numero": 7,
+      "note": "200 km. Giornata leggera dopo Capodanno, ma con un trasferimento serale lungo."
     },
     {
       "data": "2027-01-02",
-      "titolo": "Catarata La Leona e La Fortuna",
+      "titolo": "Tamarindo e trasferimento a Curubandé",
       "stato": "confermato",
       "placeIds": [
-        "curubande",
-        "la-fortuna"
+        "tamarindo",
+        "curubande"
       ],
-      "lodgingId": "lod-fortuna",
+      "lodgingId": "lod-curubande",
       "contattoIds": [],
       "activities": [
         {
           "id": "d8-a1",
           "oraInizio": null,
           "oraFine": null,
-          "titolo": "Catarata La Leona, trekking con guida",
-          "tipo": "tour",
-          "placeId": "curubande",
+          "titolo": "Tamarindo, mattina (~4h)",
+          "tipo": "relax",
+          "placeId": "tamarindo",
           "note": null,
-          "statoPrenotazione": "da_prenotare",
+          "statoPrenotazione": "non_richiesta",
           "riferimentoPrenotazione": null
         },
         {
           "id": "d8-a2",
           "oraInizio": null,
           "oraFine": null,
-          "titolo": "Curubandé → La Fortuna (~3h)",
-          "tipo": "spostamento",
-          "placeId": "la-fortuna",
+          "titolo": "Tamarindo, pomeriggio fino al tramonto (~17:15)",
+          "tipo": "relax",
+          "placeId": "tamarindo",
           "note": null,
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d8-a3",
+          "oraInizio": null,
+          "oraFine": "19:15",
+          "titolo": "Trasferimento a Curubandé (2h)",
+          "tipo": "spostamento",
+          "placeId": "curubande",
+          "note": "⚠️ Guida col buio. Check-in entro le 20:00, dopo chiavi alla guardia",
           "statoPrenotazione": "non_richiesta",
           "riferimentoPrenotazione": null
         }
       ],
-      "numero": 8
+      "numero": 8,
+      "note": "92 km, 2 ore."
     },
     {
       "data": "2027-01-03",
-      "titolo": "Arenal e La Fortuna",
+      "titolo": "Catarata La Leona e Rincón de la Vieja",
       "stato": "confermato",
       "placeIds": [
-        "la-fortuna"
+        "curubande",
+        "rio-celeste"
       ],
-      "lodgingId": "lod-fortuna",
-      "contattoIds": [
-        "guida-arenal-mistico"
-      ],
+      "lodgingId": "lod-rio-celeste",
+      "contattoIds": [],
       "activities": [
         {
           "id": "d9-a1",
-          "oraInizio": null,
+          "oraInizio": "08:00",
           "oraFine": null,
-          "titolo": "Mistico Hanging Bridges con guida",
+          "titolo": "Catarata La Leona con guida (3–4h)",
           "tipo": "tour",
-          "placeId": "la-fortuna",
-          "note": "Prenotare sul sito Mistico, chiedere di Raul Jose",
+          "placeId": "curubande",
+          "note": "Guida da prenotare",
           "statoPrenotazione": "da_prenotare",
           "riferimentoPrenotazione": null
         },
@@ -1112,33 +1318,46 @@
           "id": "d9-a2",
           "oraInizio": null,
           "oraFine": null,
-          "titolo": "El Silencio o terme",
-          "tipo": "relax",
-          "placeId": "la-fortuna",
+          "titolo": "Pomeriggio, alternative: Las Pailas a Rincón de la Vieja, SPA al Cañon de la Vieja, kayak o zip-line (~2–3h)",
+          "tipo": "visita",
+          "placeId": "curubande",
           "note": null,
           "statoPrenotazione": "proposta",
           "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d9-a3",
+          "oraInizio": null,
+          "oraFine": null,
+          "titolo": "Trasferimento a Rio Celeste (~2h)",
+          "tipo": "spostamento",
+          "placeId": "rio-celeste",
+          "note": null,
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
         }
       ],
-      "numero": 9
+      "numero": 9,
+      "note": "~3 ore di guida in totale."
     },
     {
       "data": "2027-01-04",
-      "titolo": "Monteverde e la foresta nuvolosa",
+      "titolo": "Rio Celeste e trasferimento a La Fortuna",
       "stato": "confermato",
       "placeIds": [
-        "monteverde"
+        "rio-celeste",
+        "la-fortuna"
       ],
-      "lodgingId": "lod-monteverde",
+      "lodgingId": "lod-fortuna",
       "contattoIds": [],
       "activities": [
         {
           "id": "d10-a1",
           "oraInizio": null,
           "oraFine": null,
-          "titolo": "La Fortuna → Monteverde (~3h30)",
-          "tipo": "spostamento",
-          "placeId": "monteverde",
+          "titolo": "Visita Rio Celeste (3h)",
+          "tipo": "visita",
+          "placeId": "rio-celeste",
           "note": null,
           "statoPrenotazione": "non_richiesta",
           "riferimentoPrenotazione": null
@@ -1147,21 +1366,53 @@
           "id": "d10-a2",
           "oraInizio": null,
           "oraFine": null,
-          "titolo": "Ponti sospesi o riserva di Monteverde",
-          "tipo": "tour",
-          "placeId": "monteverde",
+          "titolo": "Pranzo (~45')",
+          "tipo": "pasto",
+          "placeId": "rio-celeste",
           "note": null,
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d10-a4",
+          "oraInizio": null,
+          "oraFine": null,
+          "titolo": "Trasferimento a La Fortuna (1h30)",
+          "tipo": "spostamento",
+          "placeId": "la-fortuna",
+          "note": "Subito dopo pranzo",
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d10-a3",
+          "oraInizio": null,
+          "oraFine": null,
+          "titolo": "Mistico Hanging Bridges (~2h)",
+          "tipo": "visita",
+          "placeId": "la-fortuna",
+          "note": "Chiedere di Raul Jose; verificare l'orario dell'ultimo ingresso",
           "statoPrenotazione": "proposta",
           "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d10-a5",
+          "titolo": "Terme a La Fortuna",
+          "tipo": "relax",
+          "placeId": "la-fortuna",
+          "statoPrenotazione": "proposta",
+          "note": "Fiume caldo gratuito o centro termale a pagamento"
         }
       ],
-      "numero": 10
+      "numero": 10,
+      "note": "Pomeriggio proposto: Mistico Hanging Bridges e terme la sera."
     },
     {
       "data": "2027-01-05",
-      "titolo": "Bajos del Toro",
+      "titolo": "Arenal e trasferimento a Bajos del Toro",
       "stato": "confermato",
       "placeIds": [
+        "la-fortuna",
         "bajos-del-toro"
       ],
       "lodgingId": "lod-bajos-del-toro",
@@ -1169,82 +1420,165 @@
       "activities": [
         {
           "id": "d11-a1",
-          "oraInizio": null,
-          "oraFine": null,
-          "titolo": "Monteverde → Bajos del Toro (~3h)",
-          "tipo": "spostamento",
-          "placeId": "bajos-del-toro",
+          "oraInizio": "09:00",
+          "oraFine": "13:00",
+          "titolo": "Trekking Arenal (4h)",
+          "tipo": "tour",
+          "placeId": "la-fortuna",
           "note": null,
-          "statoPrenotazione": "non_richiesta",
+          "statoPrenotazione": "proposta",
           "riferimentoPrenotazione": null
         },
         {
           "id": "d11-a2",
           "oraInizio": null,
           "oraFine": null,
-          "titolo": "Poza Azul e cascata Vuelta al Cañón",
-          "tipo": "visita",
-          "placeId": "bajos-del-toro",
+          "titolo": "Pranzo (~45')",
+          "tipo": "pasto",
+          "placeId": "la-fortuna",
           "note": null,
-          "statoPrenotazione": "proposta",
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d11-a3",
+          "oraInizio": "14:00",
+          "oraFine": "15:00",
+          "titolo": "Catarata Rio Fortuna (1h)",
+          "tipo": "visita",
+          "placeId": "la-fortuna",
+          "note": null,
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d11-a4",
+          "oraInizio": null,
+          "oraFine": "17:00",
+          "titolo": "Trasferimento a Bajos del Toro (2h)",
+          "tipo": "spostamento",
+          "placeId": "bajos-del-toro",
+          "note": "⚠️ Blue Morpho risulta cancellato: notte da riprenotare, poi verificare l'orario di check-in",
+          "statoPrenotazione": "non_richiesta",
           "riferimentoPrenotazione": null
         }
       ],
-      "numero": 11
+      "numero": 11,
+      "note": "~3h30 di guida."
     },
     {
       "data": "2027-01-06",
-      "titolo": "Dalle montagne ai Caraibi",
+      "titolo": "Cascate di Bajos del Toro e trasferimento a Turrialba",
       "stato": "confermato",
       "placeIds": [
-        "puerto-viejo"
+        "bajos-del-toro",
+        "turrialba"
       ],
-      "lodgingId": "lod-puerto-viejo",
+      "lodgingId": "lod-turrialba",
       "contattoIds": [],
       "activities": [
         {
           "id": "d12-a1",
+          "oraInizio": "08:30",
+          "oraFine": "13:30",
+          "titolo": "Catarata Vuelta al Cañón (5h)",
+          "tipo": "visita",
+          "placeId": "bajos-del-toro",
+          "note": null,
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d12-a2",
           "oraInizio": null,
           "oraFine": null,
-          "titolo": "Bajos del Toro → Puerto Viejo (~4h30–5h)",
-          "tipo": "spostamento",
-          "placeId": "puerto-viejo",
+          "titolo": "Pranzo (~45')",
+          "tipo": "pasto",
+          "placeId": "bajos-del-toro",
           "note": null,
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d12-a3",
+          "oraInizio": "14:15",
+          "oraFine": "16:15",
+          "titolo": "Sentiero delle Blue Falls (2h)",
+          "tipo": "visita",
+          "placeId": "bajos-del-toro",
+          "note": null,
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d12-a4",
+          "oraInizio": null,
+          "oraFine": null,
+          "titolo": "Da valutare: Catarata del Toro (2h)",
+          "tipo": "visita",
+          "placeId": "bajos-del-toro",
+          "note": "Se la si fa, l'arrivo a Turrialba slitta alle ~22:00",
+          "statoPrenotazione": "proposta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d12-a5",
+          "oraInizio": null,
+          "oraFine": "20:00",
+          "titolo": "Trasferimento a Turrialba (3h30)",
+          "tipo": "spostamento",
+          "placeId": "turrialba",
+          "note": "⚠️ Arrivo col buio: scegliere tra Blue Falls e Catarata del Toro",
           "statoPrenotazione": "non_richiesta",
           "riferimentoPrenotazione": null
         }
       ],
-      "numero": 12
+      "numero": 12,
+      "note": "~3h20 di guida."
     },
     {
       "data": "2027-01-07",
-      "titolo": "Puerto Viejo e Cahuita",
+      "titolo": "Rafting sul Pacuare",
       "stato": "confermato",
       "placeIds": [
-        "puerto-viejo"
+        "turrialba"
       ],
-      "lodgingId": "lod-puerto-viejo",
+      "lodgingId": "lod-turrialba",
       "contattoIds": [],
       "activities": [
         {
           "id": "d13-a1",
+          "oraInizio": "08:30",
+          "oraFine": "15:30",
+          "titolo": "Rafting sul Rio Pacuare, giornata intera con pausa pranzo (~7h)",
+          "tipo": "tour",
+          "placeId": "turrialba",
+          "note": "Da prenotare",
+          "statoPrenotazione": "da_prenotare",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d13-a2",
           "oraInizio": null,
           "oraFine": null,
-          "titolo": "Parco Nazionale Cahuita e spiagge caraibiche",
-          "tipo": "visita",
-          "placeId": "puerto-viejo",
+          "titolo": "Relax",
+          "tipo": "relax",
+          "placeId": "turrialba",
           "note": null,
           "statoPrenotazione": "non_richiesta",
           "riferimentoPrenotazione": null
         }
       ],
-      "numero": 13
+      "numero": 13,
+      "note": "0 km."
     },
     {
       "data": "2027-01-08",
-      "titolo": "Rientro verso l'aeroporto",
+      "titolo": "Vulcano Irazú e rientro ad Alajuela",
       "stato": "confermato",
       "placeIds": [
+        "turrialba",
+        "irazu",
         "sjo-alajuela"
       ],
       "lodgingId": "lod-sjo-2",
@@ -1252,12 +1586,12 @@
       "activities": [
         {
           "id": "d14-a1",
-          "oraInizio": null,
+          "oraInizio": "07:00",
           "oraFine": null,
-          "titolo": "Puerto Viejo → Alajuela (~4h30)",
+          "titolo": "Trasferimento Turrialba → Irazú (~1h30)",
           "tipo": "spostamento",
-          "placeId": "sjo-alajuela",
-          "note": "Partire presto: la Ruta 32 è soggetta a frane e chiusure",
+          "placeId": "irazu",
+          "note": null,
           "statoPrenotazione": "non_richiesta",
           "riferimentoPrenotazione": null
         },
@@ -1265,15 +1599,48 @@
           "id": "d14-a2",
           "oraInizio": null,
           "oraFine": null,
-          "titolo": "Cena di fine viaggio",
-          "tipo": "pasto",
+          "titolo": "Trekking sul Vulcano Irazú (2h)",
+          "tipo": "visita",
+          "placeId": "irazu",
+          "note": null,
+          "statoPrenotazione": "non_richiesta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d14-a3",
+          "oraInizio": null,
+          "oraFine": null,
+          "titolo": "Relax / SPA (~3h)",
+          "tipo": "relax",
+          "placeId": "irazu",
+          "note": null,
+          "statoPrenotazione": "proposta",
+          "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d14-a4",
+          "oraInizio": null,
+          "oraFine": "17:30",
+          "titolo": "Trasferimento ad Alajuela (3h)",
+          "tipo": "spostamento",
           "placeId": "sjo-alajuela",
           "note": null,
           "statoPrenotazione": "non_richiesta",
           "riferimentoPrenotazione": null
+        },
+        {
+          "id": "d14-a5",
+          "oraInizio": null,
+          "oraFine": "22:30",
+          "titolo": "Riconsegna auto AVIS in aeroporto (~1h)",
+          "tipo": "logistica",
+          "placeId": "sjo-alajuela",
+          "note": null,
+          "statoPrenotazione": "confermato"
         }
       ],
-      "numero": 14
+      "numero": 14,
+      "note": "~3 ore di guida."
     },
     {
       "data": "2027-01-09",
@@ -1284,43 +1651,52 @@
       ],
       "lodgingId": null,
       "contattoIds": [],
-      "note": "Si dorme in volo. Il rientro prosegue il 10/01.",
       "activities": [
         {
           "id": "d15-a1",
-          "oraInizio": "05:00",
+          "oraInizio": "04:00",
           "oraFine": null,
-          "titolo": "Riconsegna auto — AVIS aeroporto SJO",
+          "titolo": "Sveglia alle 4:00, in aeroporto alle 5:00 da Condominio Novatriana",
           "tipo": "logistica",
           "placeId": "sjo-alajuela",
-          "note": null,
-          "statoPrenotazione": "confermato",
+          "note": "L'auto è già stata riconsegnata la sera prima: serve taxi o navetta",
+          "statoPrenotazione": "non_richiesta",
           "riferimentoPrenotazione": null
         },
         {
           "id": "d15-a2",
-          "oraInizio": "07:05",
-          "oraFine": "12:15",
-          "titolo": "Volo SJO → ATL — Delta 1756",
-          "tipo": "volo",
-          "placeId": null,
-          "note": "Orari in ora locale di partenza e arrivo",
-          "statoPrenotazione": "confermato",
+          "oraInizio": null,
+          "oraFine": null,
+          "titolo": "Check-in e controlli (~2h)",
+          "tipo": "logistica",
+          "placeId": "sjo-alajuela",
+          "note": null,
+          "statoPrenotazione": "non_richiesta",
           "riferimentoPrenotazione": null
         },
         {
           "id": "d15-a3",
-          "oraInizio": "15:45",
-          "oraFine": null,
-          "titolo": "Volo ATL → CDG — Delta 84",
+          "oraInizio": "07:05",
+          "oraFine": "12:15",
+          "titolo": "Volo SJO → ATL — Delta 1794",
           "tipo": "volo",
           "placeId": null,
-          "note": "Arrivo a Parigi il 10/01 alle 06:10 ora locale",
-          "statoPrenotazione": "confermato",
-          "riferimentoPrenotazione": null
+          "note": "Orari locali",
+          "statoPrenotazione": "confermato"
+        },
+        {
+          "id": "d15-a4",
+          "oraInizio": "15:45",
+          "oraFine": null,
+          "titolo": "Volo ATL → CDG — Delta 82",
+          "tipo": "volo",
+          "placeId": null,
+          "note": "Arrivo a Parigi il 10/01 alle 06:10, notte in volo",
+          "statoPrenotazione": "confermato"
         }
       ],
-      "numero": 15
+      "numero": 15,
+      "note": "Si dorme in volo. Il rientro prosegue il 10/01."
     },
     {
       "data": "2027-01-10",
@@ -1334,12 +1710,11 @@
           "id": "d16-a1",
           "oraInizio": null,
           "oraFine": "06:10",
-          "titolo": "Arrivo a Parigi CDG (Delta 84)",
+          "titolo": "Arrivo a Parigi CDG (Delta 82)",
           "tipo": "volo",
           "placeId": null,
           "note": "Ora locale francese",
-          "statoPrenotazione": "confermato",
-          "riferimentoPrenotazione": null
+          "statoPrenotazione": "confermato"
         },
         {
           "id": "d16-a2",
@@ -1348,9 +1723,8 @@
           "titolo": "Volo CDG → BLQ — Delta 8421",
           "tipo": "volo",
           "placeId": null,
-          "note": "Ora locale",
-          "statoPrenotazione": "confermato",
-          "riferimentoPrenotazione": null
+          "note": "Scalo di ~6h a Parigi",
+          "statoPrenotazione": "confermato"
         }
       ],
       "numero": 16

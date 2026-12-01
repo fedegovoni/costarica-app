@@ -13,6 +13,6 @@ public/passaporti/
 
 playwright-report/
 test-results/
-tests/uat/report/*.png
+tests/uat/report/**/*.png
 
 .DS_Store

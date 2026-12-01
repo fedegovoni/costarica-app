@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+.git
+.env
+.env.local
+
+# Dati personali: mai nell'immagine pubblica
+content/private/
+public/passaporti/
+
+playwright-report/
+test-results/
+tests/uat/report/

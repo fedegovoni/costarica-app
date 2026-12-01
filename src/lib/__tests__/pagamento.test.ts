@@ -10,12 +10,15 @@ import {
   usd,
 } from "../pagamento";
 import { riassuntoGiorno } from "../scheda";
-import type { Lodging } from "../types";
+import type { Lodging, Pagamento } from "../types";
 
 const pg = (data: string) => pagamentiDelGiorno(data, days, lodgings);
 const riassunto = (data: string) => riassuntoGiorno(days.find((d) => d.data === data)!);
 const senzaImporto = (id: string) =>
   lodgings.map((l) => (l.id === id ? { ...l, pagamento: { ...l.pagamento!, importo: undefined } } : l));
+/** Deposito e PayPal non sono più nei dati reali (verifica del 29/11): li si prova con un pagamento finto. */
+const conPagamento = (id: string, pagamento: Pagamento): Lodging[] =>
+  lodgings.map((l) => (l.id === id ? { ...l, pagamento } : l));
 
 describe("avvisi di pagamento (UC-02 RB-C*, UC-04 RB-8, UC-03 RB-6)", () => {
   it("formato importo", () => {
@@ -24,85 +27,94 @@ describe("avvisi di pagamento (UC-02 RB-C*, UC-04 RB-8, UC-03 RB-6)", () => {
     expect(usd(1234.5)).toBe("US$1.234,50");
   });
 
-  it("CA-C1 / CA-C4: 27/12 promemoria Drake, 28/12 avviso al check-in", () => {
-    const p27 = pg("2026-12-27");
-    expect(p27.stanotte).toBeNull();
-    expect(testoPromemoria(p27.domani!.pagamento, p27.domani!.struttura)).toBe(
-      "Domani serve contante: US$197,10 per Cabañas Tico Gringo",
+  it("CA-C1 / CA-C4: 26/12 promemoria Drake, 27/12 avviso al check-in", () => {
+    const p26 = pg("2026-12-26");
+    expect(testoPromemoria(p26.domani!.pagamento, p26.domani!.struttura)).toBe(
+      "Domani serve contante: US$242,30 per Cabañas Tico Gringo",
     );
-    expect(testoChipPromemoria(p27.domani!.pagamento)).toBe("Domani: contanti US$197,10");
+    expect(testoChipPromemoria(p26.domani!.pagamento)).toBe("Domani: contanti US$242,30");
 
-    const p28 = pg("2026-12-28");
-    expect(p28.stanotte?.checkIn).toBe(true);
-    expect(testoAvviso(p28.stanotte!.pagamento)).toBe("Pagamento solo in contanti: US$197,10");
-    expect(riassunto("2026-12-28").contanti && testoChip(riassunto("2026-12-28").contanti!)).toBe(
-      "Solo contanti US$197,10",
+    const p27 = pg("2026-12-27");
+    expect(p27.stanotte?.checkIn).toBe(true);
+    expect(testoAvviso(p27.stanotte!.pagamento)).toBe("Pagamento solo in contanti: US$242,30");
+    expect(riassunto("2026-12-27").contanti && testoChip(riassunto("2026-12-27").contanti!)).toBe(
+      "Solo contanti US$242,30",
     );
   });
 
   it("CA-C5: seconda notte a Drake, avviso nel dettaglio ma non nella scheda, nessun promemoria", () => {
-    const p = pg("2026-12-29");
+    const p = pg("2026-12-28");
     expect(p.stanotte?.checkIn).toBe(false);
-    expect(testoAvviso(p.stanotte!.pagamento)).toBe("Pagamento solo in contanti: US$197,10");
+    expect(testoAvviso(p.stanotte!.pagamento)).toBe("Pagamento solo in contanti: US$242,30");
     expect(p.domani).toBeNull();
-    expect(riassunto("2026-12-29")).toMatchObject({ contanti: null, promemoria: null });
+    expect(riassunto("2026-12-28")).toMatchObject({ contanti: null, promemoria: null });
   });
 
-  it("30/12: promemoria deposito Nani House + solo carta di The Elements", () => {
-    const p = pg("2026-12-30");
-    expect(testoAvviso(p.stanotte!.pagamento)).toBe("Solo carta, niente contanti: US$178,54");
-    expect(testoPromemoria(p.domani!.pagamento, p.domani!.struttura)).toBe(
-      "Domani serve contante: deposito di US$70 per Nani House, restituito al check-out",
-    );
-    expect(riassunto("2026-12-30").contanti).toBeNull();
-    expect(testoChipPromemoria(riassunto("2026-12-30").promemoria!)).toBe("Domani: contanti US$70 (deposito)");
+  it("29/12 solo carta di La Parcela, 30/12 nessun promemoria: Capodanno pagato su Airbnb", () => {
+    expect(testoAvviso(pg("2026-12-29").stanotte!.pagamento)).toBe("Solo carta, niente contanti: US$113");
+    expect(pg("2026-12-30").domani).toBeNull();
+    expect(riassunto("2026-12-30")).toMatchObject({ contanti: null, promemoria: null });
   });
 
-  it("confine 07/01 → 08/01 → 09/01: promemoria Kaeli, avviso, poi niente", () => {
-    const p07 = pg("2027-01-07");
-    expect(testoPromemoria(p07.domani!.pagamento, p07.domani!.struttura)).toBe(
-      "Domani: US$141,25 in contanti (USD) o PayPal per 3 Min from SJO airport Kaeli",
+  it("deposito in contanti (fixture): promemoria il giorno prima", () => {
+    const ls = conPagamento("lod-capodanno", { tipo: "deposito_contanti", importo: 70, valuta: "USD" });
+    const p = pagamentiDelGiorno("2026-12-30", days, ls).domani!;
+    expect(testoPromemoria(p.pagamento, p.struttura)).toBe(
+      "Domani serve contante: deposito di US$70 per London Themed Cabin, restituito al check-out",
     );
+    expect(testoChipPromemoria(p.pagamento)).toBe("Domani: contanti US$70 (deposito)");
+  });
+
+  it("confine 07/01 → 08/01 → 09/01: Novatriana solo carta, nessun promemoria, poi niente", () => {
+    expect(pg("2027-01-07").domani).toBeNull();
     const p08 = pg("2027-01-08");
-    expect(testoAvviso(p08.stanotte!.pagamento)).toBe("Pagamento in contanti (USD) o PayPal: US$141,25");
-    expect(testoChip(p08.stanotte!.pagamento)).toBe("Contanti o PayPal US$141,25");
+    expect(testoAvviso(p08.stanotte!.pagamento)).toBe("Solo carta, niente contanti: US$151,36");
     expect(p08.domani).toBeNull();
     expect(pg("2027-01-09")).toEqual({ stanotte: null, domani: null });
     expect(pg("2027-01-10")).toEqual({ stanotte: null, domani: null });
   });
 
-  it("26/12: nessun promemoria il primo giorno, solo carta non va nella scheda", () => {
-    expect(pg("2026-12-26").domani).toBeNull();
-    expect(riassunto("2026-12-26")).toMatchObject({ contanti: null, promemoria: null });
+  it("contanti o PayPal (fixture): promemoria, avviso e chip", () => {
+    const ls = conPagamento("lod-sjo-2", { tipo: "contanti", importo: 141.25, valuta: "USD", alternativa: "PayPal" });
+    const p07 = pagamentiDelGiorno("2027-01-07", days, ls).domani!;
+    expect(testoPromemoria(p07.pagamento, p07.struttura)).toBe(
+      "Domani: US$141,25 in contanti (USD) o PayPal per Condominio Novatriana - SJO Airport",
+    );
+    const p08 = pagamentiDelGiorno("2027-01-08", days, ls).stanotte!;
+    expect(testoAvviso(p08.pagamento)).toBe("Pagamento in contanti (USD) o PayPal: US$141,25");
+    expect(testoChip(p08.pagamento)).toBe("Contanti o PayPal US$141,25");
+  });
+
+  it("26/12: solo carta (Hilton) non va nella scheda, il promemoria Drake sì", () => {
+    expect(riassunto("2026-12-26").contanti).toBeNull();
+    expect(riassunto("2026-12-26").promemoria).not.toBeNull();
   });
 
   it("CA6: totale contanti in /info", () => {
     expect(contantiPernottamenti(days, lodgings)).toEqual({
       righe: [
-        { data: "2026-12-28", struttura: "Cabañas Tico Gringo", importo: "US$197,10", mancante: false, tipo: "solo contanti" },
-        { data: "2026-12-31", struttura: "Nani House", importo: "US$70", mancante: false, tipo: "deposito, restituito al check-out" },
-        { data: "2027-01-08", struttura: "3 Min from SJO airport Kaeli", importo: "US$141,25", mancante: false, tipo: "contanti o PayPal" },
+        { data: "2026-12-27", struttura: "Cabañas Tico Gringo", importo: "US$242,30", mancante: false, tipo: "solo contanti" },
       ],
-      totale: "US$408,35",
+      totale: "US$242,30",
       mancanti: null,
-      diCui: ["di cui US$70 deposito, restituito al check-out", "di cui US$141,25 pagabili con PayPal"],
+      diCui: [],
     });
   });
 
-  it("CA-C8 / CA8: importo mancante (deposito Nani House)", () => {
-    const ls = senzaImporto("lod-capodanno");
+  it("CA-C8 / CA8: importo mancante (deposito, fixture)", () => {
+    const ls = conPagamento("lod-capodanno", { tipo: "deposito_contanti", valuta: "USD" });
     const p30 = pagamentiDelGiorno("2026-12-30", days, ls).domani!;
     expect(testoPromemoria(p30.pagamento, p30.struttura)).toBe(
-      "Domani serve contante: deposito per Nani House, importo da confermare",
+      "Domani serve contante: deposito per London Themed Cabin, importo da confermare",
     );
     expect(testoAvviso(p30.pagamento)).toBe("Deposito in contanti: importo da confermare — restituito al check-out");
     expect(testoChip(p30.pagamento)).toBe("Deposito contanti — importo da confermare");
     expect(testoChipPromemoria(p30.pagamento)).toBe("Domani: contanti — importo da confermare");
 
     const c = contantiPernottamenti(days, ls);
-    expect(c.totale).toBe("almeno US$338,35");
+    expect(c.totale).toBe("almeno US$242,30");
     expect(c.mancanti).toBe("1 importo da confermare");
-    expect(c.diCui).toEqual(["di cui US$141,25 pagabili con PayPal"]);
+    expect(c.diCui).toEqual([]);
     expect(c.righe[1]).toMatchObject({ importo: "importo da confermare", mancante: true });
   });
 
@@ -110,9 +122,9 @@ describe("avvisi di pagamento (UC-02 RB-C*, UC-04 RB-8, UC-03 RB-6)", () => {
     const drake = senzaImporto("lod-drake").find((l) => l.id === "lod-drake")!.pagamento!;
     expect(testoAvviso(drake)).toBe("Pagamento solo in contanti: importo da confermare");
     expect(testoPromemoria(drake, "X")).toBe("Domani serve contante per X: importo da confermare");
-    const kaeli = senzaImporto("lod-sjo-2").find((l) => l.id === "lod-sjo-2")!.pagamento!;
-    expect(testoChip(kaeli)).toBe("Contanti o PayPal — importo da confermare");
-    expect(testoPromemoria(kaeli, "X")).toBe("Domani: contanti (USD) o PayPal per X, importo da confermare");
+    const paypal: Pagamento = { tipo: "contanti", valuta: "USD", alternativa: "PayPal" };
+    expect(testoChip(paypal)).toBe("Contanti o PayPal — importo da confermare");
+    expect(testoPromemoria(paypal, "X")).toBe("Domani: contanti (USD) o PayPal per X, importo da confermare");
   });
 
   it("CA9: nessun pernottamento con contanti", () => {

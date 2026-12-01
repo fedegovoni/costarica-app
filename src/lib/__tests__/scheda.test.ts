@@ -23,29 +23,29 @@ describe("scheda del giorno (UC-04)", () => {
     expect(dataSchedaEstesa("2026-12-30")).toBe("mercoledì 30/12/2026");
   });
 
-  it("CA2: 30/12 da Drake a Dominical via Sierpe e Térraba, in auto e barca", () => {
-    expect(spostamento(giorno("2026-12-30"))).toEqual({
+  it("CA2: 29/12 da Drake a Dominical via Sierpe, in auto e barca", () => {
+    expect(spostamento(giorno("2026-12-29"))).toEqual({
       da: "Bahía Drake",
       a: "Dominical / Dominicalito / Uvita",
-      via: ["Sierpe", "Térraba"],
+      via: ["Sierpe"],
       mezzi: ["auto", "barca"],
     });
   });
 
-  it("CA3: 29/12 nessuno spostamento", () => {
-    expect(spostamento(giorno("2026-12-29"))).toEqual({
+  it("CA3: 28/12 nessuno spostamento", () => {
+    expect(spostamento(giorno("2026-12-28"))).toEqual({
       testo: "Nessuno spostamento: resti a Bahía Drake",
       via: [],
       mezzi: [],
     });
   });
 
-  it("CA4: 26/12 tre voli verso SJO, nel riassunto il ritiro auto ma nessun volo", () => {
+  it("CA4: 26/12 tre voli verso SJO, nel riassunto nessun volo", () => {
     const s = spostamento(giorno("2026-12-26"));
     expect(s).toMatchObject({ da: "3 voli", a: "San José / Alajuela (aeroporto SJO)" });
     expect(s.mezzi).toEqual(["auto", "volo"]);
     const r = riassuntoAttivita(giorno("2026-12-26"));
-    expect(r.voci).toEqual([{ ora: "22:30", titolo: "Ritiro auto a noleggio — AVIS aeroporto SJO" }]);
+    expect(r.voci).toEqual([{ ora: null, titolo: "Immigrazione e bagagli a SJO (~45')" }]);
   });
 
   it("CA5 e A3: 09/01 notte in volo, 10/01 rientro con 2 voli", () => {
@@ -59,10 +59,10 @@ describe("scheda del giorno (UC-04)", () => {
     expect(riassuntoAttivita(g16).vuoto).toBe("Solo voli");
   });
 
-  it("CA6: 28/12 voci senza orario e 2 da prenotare", () => {
+  it("CA6: 28/12 voci ordinate per orario e 1 da prenotare (Corcovado confermato)", () => {
     const r = riassuntoAttivita(giorno("2026-12-28"));
-    expect(r.voci.every((v) => v.ora === null)).toBe(true);
-    expect(r.daPrenotare).toBe(2);
+    expect(r.voci.map((v) => v.ora)).toEqual(["05:00", "06:00", "19:00"]);
+    expect(r.daPrenotare).toBe(1);
   });
 
   it("CA7: massimo 3 voci, poi +K altre; trasferimenti esclusi ma contati", () => {
@@ -86,9 +86,9 @@ describe("scheda del giorno (UC-04)", () => {
     expect(riassuntoAttivita({ ...base, activities: [] }).vuoto).toBe("Nessuna attività pianificata");
   });
 
-  it("CA8: La Fortuna, arrivo 02/01 partenza 04/01, giorno 8", () => {
+  it("CA8: La Fortuna, arrivo 04/01 partenza 05/01, giorno 10", () => {
     expect(soggiorniDellaTappa("la-fortuna")).toEqual({
-      soggiorni: [{ arrivo: "2027-01-02", numeroArrivo: 8, partenza: "2027-01-04" }],
+      soggiorni: [{ arrivo: "2027-01-04", numeroArrivo: 10, partenza: "2027-01-05" }],
       passaggi: [],
     });
   });
@@ -100,12 +100,12 @@ describe("scheda del giorno (UC-04)", () => {
     ]);
   });
 
-  it("CA10: Sierpe è di passaggio il 28/12 e il 30/12", () => {
+  it("CA10: Sierpe è di passaggio il 27/12 e il 29/12", () => {
     expect(soggiorniDellaTappa("sierpe")).toEqual({
       soggiorni: [],
       passaggi: [
-        { data: "2026-12-28", numero: 3 },
-        { data: "2026-12-30", numero: 5 },
+        { data: "2026-12-27", numero: 2 },
+        { data: "2026-12-29", numero: 4 },
       ],
     });
   });

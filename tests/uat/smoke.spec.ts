@@ -50,10 +50,10 @@ test("TC-06 — i dati del passaporto non sono visibili di default", async ({ pa
 
 test("TC-30/TC-45 — avvisi di pagamento: dettaglio, scheda e totale in /info", async ({ page }) => {
   await page.goto("/giorni/2026-12-28");
-  await expect(page.getByText("Pagamento solo in contanti: US$197,10")).toHaveCount(1);
+  await expect(page.getByText("Pagamento solo in contanti: US$242,30")).toHaveCount(1);
   await expect(page.locator("main article article")).not.toContainText("Solo contanti");
   await page.goto("/giorni");
-  await expect(page.getByText("Solo contanti US$197,10")).toBeVisible();
+  await expect(page.getByText("Solo contanti US$242,30")).toBeVisible();
   await page.goto("/info");
-  await expect(page.getByText("US$408,35")).toBeVisible();
+  await expect(page.getByText("US$242,30")).toBeVisible();
 });
