@@ -6,7 +6,7 @@ partecipanti** durante il viaggio: sapere dove si dorme, cosa si fa oggi, chi
 chiamare se qualcosa va storto.
 
 Fonte di verità del contenuto: pagina Notion
-[Costa Rica](https://app.notion.com/p/37857bd2e45380449a44db353371b359).
+[Costa Rica](https://app.notion.com/p/f1aac0d17bc48303be53013127f9c815).
 La pagina Notion resta il posto dove si pianifica; l'app è la **proiezione
 consultabile in viaggio** di quel piano. Quando i due divergono, vince Notion e
 si aggiorna `content/itinerary.json`.
