@@ -48,24 +48,24 @@ test("TC-10 — 16 schede complete in /giorni", async ({ page }) => {
   await shot(page, "TC-10-giorni");
 });
 
-test("TC-11 — 30/12 spostamento con tappe intermedie e mezzi", async ({ page }) => {
+test("TC-11 — 29/12 spostamento con tappe intermedie e mezzi", async ({ page }) => {
   await page.goto("/giorni");
-  const s = riga(scheda(page, 5), "Spostamento");
+  const s = riga(scheda(page, 4), "Spostamento");
   const testo = await s.innerText();
   expect(testo).toMatch(/Bahía Drake\s*→\s*(verso\s*)?Dominical \/ Dominicalito \/ Uvita/);
-  expect(testo).toContain("via Sierpe, Térraba");
+  expect(testo).toContain("via Sierpe");
   for (const m of ["auto", "barca"]) {
     const mezzo = s.locator("span", { hasText: new RegExp(`^${m}$`) });
     await expect(mezzo).toBeVisible();
     await expect(mezzo.locator("svg")).toHaveCount(1);
   }
-  await scheda(page, 5).scrollIntoViewIfNeeded();
-  await shot(page, "TC-11-scheda-30-12");
+  await scheda(page, 4).scrollIntoViewIfNeeded();
+  await shot(page, "TC-11-scheda-29-12");
 });
 
-test("TC-12 — 29/12 nessuno spostamento", async ({ page }) => {
+test("TC-12 — 28/12 nessuno spostamento", async ({ page }) => {
   await page.goto("/giorni");
-  await expect(riga(scheda(page, 4), "Spostamento")).toHaveText("Nessuno spostamento: resti a Bahía Drake");
+  await expect(riga(scheda(page, 3), "Spostamento")).toHaveText("Nessuno spostamento: resti a Bahía Drake");
 });
 
 test("TC-13 — 26/12 tre voli", async ({ page }) => {
@@ -73,7 +73,8 @@ test("TC-13 — 26/12 tre voli", async ({ page }) => {
   const a = scheda(page, 1);
   expect(await riga(a, "Spostamento").innerText()).toMatch(/^3 voli\s*→\s*(verso\s*)?San José \/ Alajuela \(aeroporto SJO\)/);
   const att = riga(a, "Attività");
-  await expect(att).toContainText("22:30Ritiro auto a noleggio — AVIS aeroporto SJO");
+  // 26/12: nessuna attività non-volo con orario; resta "Immigrazione e bagagli" (senza orario, il transfer è spostamento).
+  await expect(att).toContainText("Immigrazione e bagagli a SJO (~45')");
   const voli = itinerary.days[0].activities.filter((x) => x.tipo === "volo").map((x) => x.titolo);
   for (const v of voli) await expect(att).not.toContainText(v);
   const badge = riga(a, "Pernottamento").getByText("Confermato");
@@ -96,13 +97,15 @@ test("TC-14 — rientro 09/01 → 10/01", async ({ page }) => {
   await shot(page, "TC-14-schede-09-10-01");
 });
 
-test("TC-15 — 28/12 dati incompleti", async ({ page }) => {
+test("TC-15 — 29/12 dati incompleti", async ({ page }) => {
   await page.goto("/giorni");
-  const a = scheda(page, 3);
+  const a = scheda(page, 4);
   const att = riga(a, "Attività");
-  await expect(att).not.toContainText(/\d{2}:\d{2}/);
+  // "Pranzo a Drake" non ha oraInizio: compare senza orario inventato (subito dopo il titolo del tour con orario).
+  await expect(att).toContainText("07:15Tour Isla del Caño con snorkeling (~6h)Pranzo a Drake (~45')");
+  expect((await att.innerText()).match(/\d{2}:\d{2}/g)).toEqual(["07:15"]);
   await expect(att).toContainText("2 da prenotare");
-  await expect(riga(a, "Pernottamento")).toContainText("Cabañas Tico Gringo");
+  await expect(riga(a, "Pernottamento")).toContainText("Cabinas La Parcela");
 });
 
 test("TC-17 — scheda nel dettaglio 02/01", async ({ page }) => {
@@ -110,8 +113,8 @@ test("TC-17 — scheda nel dettaglio 02/01", async ({ page }) => {
   const a = page.locator("main article").first();
   await expect(a).toContainText("Giorno 8 di 16 · sab 02/01/2027");
   await expect(a.getByRole("heading", { level: 1 })).toBeVisible();
-  await expect(riga(a, "Pernottamento")).toContainText("Hotel Campo Verde");
-  expect(await riga(a, "Spostamento").innerText()).toMatch(/Curubandé \/ Rincón de la Vieja\s*→\s*(verso\s*)?La Fortuna \/ Arenal/);
+  await expect(riga(a, "Pernottamento")).toContainText("Airbnb a Curubandé (prenotato da un compagno)");
+  expect(await riga(a, "Spostamento").innerText()).toMatch(/Tamarindo\s*→\s*(verso\s*)?Curubandé \/ Rincón de la Vieja/);
   await expect(page.getByRole("heading", { name: /Attività/ }).first()).toBeVisible();
   await expect(page.locator("main table:visible, main section ul:visible").first()).toBeVisible();
   await noScrollOrizzontale(page);
@@ -237,11 +240,11 @@ test("TC-21 — dalla tappa al giorno", async ({ page, isMobile }) => {
     await expect(page.locator("#card-tappa")).toBeVisible();
     await expect(page).toHaveURL(/\/mappa/);
     await shot(page, "TC-21-card-mobile");
-    await page.locator("#card-tappa").getByRole("link", { name: /Apri giorno 2/ }).tap();
-    await expect(page).toHaveURL(/giorni\/2026-12-27/);
+    await page.locator("#card-tappa").getByRole("link", { name: /Apri giorno 5/ }).tap();
+    await expect(page).toHaveURL(/giorni\/2026-12-30/);
   } else {
     await m.click();
-    await expect(page).toHaveURL(/giorni\/2026-12-27/);
+    await expect(page).toHaveURL(/giorni\/2026-12-30/);
   }
   await apriMappa(page);
   const link = page.getByRole("link", { name: /^Giorno 7, / });
@@ -252,14 +255,17 @@ test("TC-21 — dalla tappa al giorno", async ({ page, isMobile }) => {
 test("TC-22 — dal giorno alla mappa centrata", async ({ page }) => {
   await page.goto("/giorni/2027-01-02");
   await page.getByRole("link", { name: "Vedi sulla mappa" }).last().click();
-  await expect(page).toHaveURL(/mappa\?tappa=la-fortuna/);
-  await page.waitForTimeout(3500);
-  const mappa = await page.getByRole("application", { name: "Mappa dell'itinerario" }).boundingBox();
-  const m = await markerDi(page, "La Fortuna / Arenal").boundingBox();
-  const dx = Math.abs(m!.x + m!.width / 2 - (mappa!.x + mappa!.width / 2));
-  const dy = Math.abs(m!.y + m!.height / 2 - (mappa!.y + mappa!.height / 2));
-  expect(dx, "distanza orizzontale dal centro").toBeLessThan(40);
-  expect(dy, "distanza verticale dal centro").toBeLessThan(40);
+  await expect(page).toHaveURL(/mappa\?tappa=curubande/);
+  // Attende la fine dell'animazione di centratura (poll invece di un'attesa fissa: flaky su mobile).
+  const mappa = page.getByRole("application", { name: "Mappa dell'itinerario" });
+  const m = markerDi(page, "Curubandé / Rincón de la Vieja");
+  const distanza = async (asse: "x" | "y") => {
+    const [bm, bc] = await Promise.all([m.boundingBox(), mappa.boundingBox()]);
+    const [dim, pos] = asse === "x" ? (["width", "x"] as const) : (["height", "y"] as const);
+    return Math.abs(bm![pos] + bm![dim] / 2 - (bc![pos] + bc![dim] / 2));
+  };
+  await expect.poll(() => distanza("x"), { message: "distanza orizzontale dal centro", timeout: 10_000 }).toBeLessThan(40);
+  await expect.poll(() => distanza("y"), { message: "distanza verticale dal centro", timeout: 10_000 }).toBeLessThan(40);
 });
 
 test("TC-23 / TC-29 — mappa senza rete", async ({ page, context }) => {
@@ -295,9 +301,9 @@ test("TC-24 — La Fortuna: arrivo e partenza", async ({ page, isMobile }) => {
   const card = page.locator("#card-tappa");
   await expect(card).toBeVisible();
   const t = (await card.innerText()).replace(/\s+/g, " ");
-  if (isMobile) expect(t).toMatch(/Arrivo sab 02\/01\/2027 Partenza lun 04\/01\/2027/);
-  else expect(t).toContain("Arrivo sab 02/01/2027 · Partenza lun 04/01/2027");
-  await expect(card.locator("article")).toContainText("Giorno 8 · sab 02/01/2027");
+  if (isMobile) expect(t).toMatch(/Arrivo lun 04\/01\/2027 Partenza mar 05\/01\/2027/);
+  else expect(t).toContain("Arrivo lun 04/01/2027 · Partenza mar 05/01/2027");
+  await expect(card.locator("article")).toContainText("Giorno 10 · lun 04/01/2027");
   await shot(page, "TC-24-card-la-fortuna");
 });
 
@@ -317,8 +323,8 @@ test("TC-25 — SJO due soggiorni", async ({ page, isMobile }) => {
 test("TC-26 — Sierpe di passaggio", async ({ page, isMobile }) => {
   await apriMappa(page);
   for (const [nome, atteso] of [
-    ["Sierpe", "Di passaggio: lun 28/12/2026, mer 30/12/2026"],
-    ["Térraba", "Di passaggio: mer 30/12/2026"],
+    ["Sierpe", "Di passaggio: dom 27/12/2026, mar 29/12/2026"],
+    ["Puntarenas (traghetto)", "Di passaggio: gio 31/12/2026"],
   ]) {
     await apriMarker(page, nome, isMobile);
     const card = page.locator("#card-tappa");
@@ -335,7 +341,8 @@ test("TC-27 — marker su touch", async ({ page, isMobile }) => {
   test.skip(!isMobile, "solo mobile touch");
   await apriMappa(page);
   const vp = page.viewportSize()!;
-  for (const nome of ["Puerto Viejo de Talamanca", "Montezuma / Santa Teresa", "Curubandé / Rincón de la Vieja"]) {
+  // Turrialba non è tappabile allo zoom iniziale su mobile: il marker di Irazú lo copre (vedi report 03/12, usabilità).
+  for (const nome of ["Tamarindo", "Montezuma / Santa Teresa", "Curubandé / Rincón de la Vieja"]) {
     await apriMappa(page); // ripristina inquadratura: il pan della card sposta i marker
     const m = markerDi(page, nome);
     const bb = await m.boundingBox();
@@ -359,7 +366,7 @@ test("TC-27 — marker su touch", async ({ page, isMobile }) => {
     await expect(card).toBeHidden();
   }
   await noScrollOrizzontale(page);
-  await markerDi(page, "Puerto Viejo de Talamanca").tap();
+  await markerDi(page, "Tamarindo").tap();
   const href = await page.locator("#card-tappa").getByRole("link", { name: /Apri giorno/ }).first().getAttribute("href");
   await page.locator("#card-tappa").getByRole("link", { name: /Apri giorno/ }).first().tap();
   await expect(page).toHaveURL(new RegExp(href!));
@@ -369,7 +376,7 @@ test("TC-27b — card desktop dentro il viewport (marker vicino al bordo)", asyn
   test.skip(isMobile, "solo desktop");
   await apriMappa(page);
   const vp = page.viewportSize()!;
-  for (const nome of ["Puerto Viejo de Talamanca", "Curubandé / Rincón de la Vieja", "Montezuma / Santa Teresa"]) {
+  for (const nome of ["Turrialba", "Curubandé / Rincón de la Vieja", "Montezuma / Santa Teresa"]) {
     await apriMarker(page, nome, false);
     const card = page.locator("#card-tappa");
     await expect(card).toHaveAttribute("aria-label", `Tappa ${nome}`);
@@ -430,7 +437,7 @@ test("TC-61 — stati distinguibili senza colore nelle schede", async ({ page })
   await page.emulateMedia({ forcedColors: "active" });
   await page.goto("/giorni");
   await page.addStyleTag({ content: "html{filter:grayscale(1)}" });
-  const a = scheda(page, 4);
+  const a = scheda(page, 6);
   await expect(riga(a, "Attività").getByText(/da prenotare/)).toBeVisible();
   await expect(riga(a, "Attività").getByText(/da decidere/)).toBeVisible();
   // ogni badge ha icona

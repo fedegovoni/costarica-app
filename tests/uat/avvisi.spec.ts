@@ -5,8 +5,8 @@ import itinerary from "../../content/itinerary.json" with { type: "json" };
  * UAT "Avvisi di pagamento" — TC-30…TC-39, TC-45, TC-46, TC-47.
  * Fixture (copie isolate dell'app, dati reali mai toccati):
  *   UAT_NOPRIV_URL  — build senza content/private/            (TC-46)
- *   UAT_FX36_URL    — lod-capodanno senza importo              (TC-36)
- *   UAT_FX47_URL    — pagamento tolto a drake/capodanno/sjo-2  (TC-47)
+ *   UAT_FX36_URL    — lod-drake senza importo (unico con contanti) (TC-36)
+ *   UAT_FX47_URL    — pagamento tolto a lod-drake (unico con contanti) (TC-47)
  * Screenshot di /info: solo la sezione "Contanti per i pernottamenti".
  */
 const SHOT = "tests/uat/report/screens";
@@ -38,7 +38,8 @@ const numero = (data: string) => itinerary.days.find((d) => d.data === data)!.nu
 test("TC-30 — solo contanti a Drake", async ({ page, isMobile }) => {
   await page.goto("/giorni/2026-12-28");
   const av = primoInPern(page);
-  await expect(av).toContainText("Pagamento solo in contanti: US$197,10");
+  // 28/12 è la seconda notte del soggiorno Drake (lod-drake: notti 27 e 28/12): l'avviso è nel dettaglio di ogni notte.
+  await expect(av).toContainText("Pagamento solo in contanti: US$242,30");
   await expect(av).toContainText("A Drake non c'è bancomat: prelevare prima");
   await expect(av.locator("svg")).toHaveCount(1);
   expect((await av.innerText()).toLowerCase()).not.toMatch(/check-in|check-out/);
@@ -48,14 +49,16 @@ test("TC-30 — solo contanti a Drake", async ({ page, isMobile }) => {
   await av.scrollIntoViewIfNeeded();
   await shot(page, "TC-30-dettaglio-28-12");
 
+  // Il chip della scheda compare solo al check-in (UC-04 RB-8): 27/12 sì, 28/12 no.
   await page.goto("/giorni");
-  await expect(riga(scheda(page, 3), "Pernottamento")).toContainText("Solo contanti US$197,10");
+  await expect(riga(scheda(page, 2), "Pernottamento")).toContainText("Solo contanti US$242,30");
+  await expect(riga(scheda(page, 3), "Pernottamento")).not.toContainText(/contant/i);
 
   await page.goto("/mappa");
   await expect(page.getByRole("button", { name: /mostra la scheda della tappa/ }).first()).toBeAttached();
   await page.waitForTimeout(800);
   // elenco sotto la mappa
-  await expect(riga(scheda(page, 3), "Pernottamento")).toContainText("Solo contanti US$197,10");
+  await expect(riga(scheda(page, 2), "Pernottamento")).toContainText("Solo contanti US$242,30");
   // card del marker di Bahía Drake
   const m = page.getByRole("button", { name: /^Giorno \d+, Bahía Drake: mostra/ });
   const prova = () => (isMobile ? m.tap({ timeout: 4000 }) : m.hover({ timeout: 4000 }));
@@ -74,31 +77,37 @@ test("TC-30 — solo contanti a Drake", async ({ page, isMobile }) => {
   }
   const card = page.locator("#card-tappa");
   await expect(card).toBeVisible();
-  const s3 = card.locator("article").filter({ hasText: /Giorno 3 · / });
-  await expect(riga(s3, "Pernottamento")).toContainText("Solo contanti US$197,10");
+  // la scheda nella card è quella del giorno di arrivo (27/12, giorno 2)
+  const s2 = card.locator("article").filter({ hasText: /Giorno 2 · / });
+  await expect(riga(s2, "Pernottamento")).toContainText("Solo contanti US$242,30");
   await shot(page, "TC-30-card-drake");
 });
 
 // ---------------------------------------------------------------- TC-31
-test("TC-31 — deposito in contanti a capodanno", async ({ page }) => {
+// Nessun pernottamento ha più un deposito (lod-capodanno non ha `pagamento`): il testo
+// "Deposito in contanti" resta coperto dagli unit test di src/lib/pagamento.ts.
+test("TC-31 — capodanno senza avviso di pagamento", async ({ page }) => {
+  expect(lod("lod-capodanno").pagamento).toBeUndefined();
   await page.goto("/giorni/2026-12-31");
-  const av = primoInPern(page);
-  await expect(av).toContainText("Deposito in contanti: US$70 — restituito al check-out");
-  await expect(av).not.toContainText("Pagamento solo in contanti");
+  const blocco = primoInPern(page);
+  await expect(blocco).toContainText("London Themed Cabin");
+  await expect(blocco).not.toContainText(/contant|deposito|Solo carta/i);
+  await expect(pern(page).locator("div.rounded-md")).toHaveCount(0);
+  await expect(promemoria(page)).toHaveCount(0);
   await expect(intestazione(page)).not.toContainText(/contanti|Promemoria/i);
-  await av.scrollIntoViewIfNeeded();
   await shot(page, "TC-31-dettaglio-31-12");
   await page.goto("/giorni");
-  await expect(riga(scheda(page, 6), "Pernottamento")).toContainText("Deposito contanti US$70");
+  await expect(riga(scheda(page, 6), "Pernottamento")).not.toContainText(/contant|deposito/i);
+  await expect(riga(scheda(page, 6), "Pernottamento")).toContainText("London Themed Cabin");
 });
 
 // ---------------------------------------------------------------- TC-32
 test("TC-32 — ultima notte prima del rientro e confine 09/01-10/01", async ({ page }) => {
   await page.goto("/giorni/2027-01-08");
   const av = primoInPern(page);
-  await expect(av).toContainText("Pagamento in contanti (USD) o PayPal: US$141,25");
-  await expect(av).toContainText("Pagare prima dell'arrivo per ricevere il codice della cassetta chiavi");
-  await expect(intestazione(page)).not.toContainText(/contanti|PayPal|Promemoria/i);
+  await expect(av).toContainText("Solo carta, niente contanti: US$151,36");
+  await expect(av).toContainText("Online su Booking, prima dell'arrivo");
+  await expect(intestazione(page)).not.toContainText(/contanti|PayPal|carta|Promemoria/i);
   await av.scrollIntoViewIfNeeded();
   await shot(page, "TC-32-dettaglio-08-01");
   for (const d of ["2027-01-09", "2027-01-10"]) {
@@ -108,7 +117,7 @@ test("TC-32 — ultima notte prima del rientro e confine 09/01-10/01", async ({ 
     await expect(pern(page)).toContainText("Nessun pernottamento");
   }
   await page.goto("/giorni");
-  await expect(riga(scheda(page, 14), "Pernottamento")).toContainText("Contanti o PayPal US$141,25");
+  await expect(riga(scheda(page, 14), "Pernottamento")).not.toContainText(/contant|PayPal|carta/i);
   for (const n of [15, 16]) {
     const a = scheda(page, n);
     await expect(a).not.toContainText(/contant|PayPal|Promemoria/i);
@@ -118,10 +127,9 @@ test("TC-32 — ultima notte prima del rientro e confine 09/01-10/01", async ({ 
 
 // ---------------------------------------------------------------- TC-33
 test("TC-33 — promemoria il giorno prima", async ({ page }) => {
+  // Unico check-in con contanti: lod-drake, il 27/12 → promemoria il 26/12.
   const casi = [
-    ["2026-12-27", "Domani serve contante: US$197,10 per Cabañas Tico Gringo", "A Drake non c'è bancomat", "Domani: contanti US$197,10"],
-    ["2026-12-30", "Domani serve contante: deposito di US$70 per Nani House, restituito al check-out", null, "Domani: contanti US$70"],
-    ["2027-01-07", "Domani: US$141,25 in contanti (USD) o PayPal per 3 Min from SJO airport Kaeli", null, "Domani: contanti US$141,25"],
+    ["2026-12-26", "Domani serve contante: US$242,30 per Cabañas Tico Gringo", "A Drake non c'è bancomat", "Domani: contanti US$242,30"],
   ] as const;
   for (const [d, testo, nota] of casi) {
     await page.goto(`/giorni/${d}`);
@@ -149,23 +157,21 @@ test("TC-33 — promemoria il giorno prima", async ({ page }) => {
 
 // ---------------------------------------------------------------- TC-34
 test("TC-34 — seconda notte dello stesso soggiorno", async ({ page }) => {
-  await page.goto("/giorni/2026-12-29");
-  await expect(primoInPern(page)).toContainText("Pagamento solo in contanti: US$197,10");
+  await page.goto("/giorni/2026-12-28");
+  await expect(primoInPern(page)).toContainText("Pagamento solo in contanti: US$242,30");
   await expect(promemoria(page)).toHaveCount(0);
   await expect(page.locator("main")).not.toContainText("Domani");
   await page.goto("/giorni");
-  await expect(scheda(page, 4)).not.toContainText(/contant|Promemoria/i);
+  await expect(scheda(page, 3)).not.toContainText(/contant|Promemoria/i);
 });
 
 // ---------------------------------------------------------------- TC-35
 test("TC-35 — solo carta e casi senza avviso", async ({ page }) => {
-  const carta = [
-    ["2026-12-26", "lod-sjo-1"],
-    ["2026-12-30", "lod-dominicalito"],
-    ["2027-01-01", "lod-curubande"],
-    ["2027-01-04", "lod-monteverde"],
-    ["2027-01-05", "lod-bajos-del-toro"],
-  ] as const;
+  // Giorni il cui pernottamento è "solo carta" in itinerary.json: 26/12, 29/12, 30/12, 04/01, 08/01.
+  const carta = itinerary.days
+    .filter((d) => d.lodgingId && lod(d.lodgingId).pagamento?.tipo === "solo_carta")
+    .map((d) => [d.data, d.lodgingId!] as const);
+  expect(carta.map(([d]) => d)).toEqual(["2026-12-26", "2026-12-29", "2026-12-30", "2027-01-04", "2027-01-08"]);
   for (const [d, id] of carta) {
     await page.goto(`/giorni/${d}`);
     const av = primoInPern(page);
@@ -173,23 +179,22 @@ test("TC-35 — solo carta e casi senza avviso", async ({ page }) => {
     await expect(av.locator("svg.lucide-credit-card")).toHaveCount(1);
     await expect(intestazione(page)).not.toContainText(/carta/i);
   }
-  // 30/12: promemoria Nani House e solo carta The Elements convivono
-  await page.goto("/giorni/2026-12-30");
-  await expect(promemoria(page)).toContainText("Nani House");
-  await expect(promemoria(page)).not.toContainText(/Solo carta|Elements/);
+  // 26/12: promemoria Drake (domani) e solo carta Hilton (stanotte) convivono senza confondersi
+  await page.goto("/giorni/2026-12-26");
+  await expect(promemoria(page)).toContainText("Cabañas Tico Gringo");
+  await expect(promemoria(page)).not.toContainText(/Solo carta|Hilton/);
   await expect(promemoria(page).locator("svg.lucide-calendar-clock")).toHaveCount(1);
   await expect(primoInPern(page).locator("svg.lucide-credit-card")).toHaveCount(1);
-  await expect(primoInPern(page)).not.toContainText(/Nani|Domani/);
-  await shot(page, "TC-35-30-12");
-  // 02/01: nessun avviso
+  await expect(primoInPern(page)).not.toContainText(/Tico Gringo|Domani/);
+  await shot(page, "TC-35-26-12");
+  // 02/01 (Airbnb a Curubandé, senza `pagamento`): nessun avviso
   await page.goto("/giorni/2027-01-02");
   // nessun avviso né promemoria (la nota del lodging "carta o contanti" è dato, non avviso)
   await expect(pern(page).locator("div.rounded-md")).toHaveCount(0);
   await expect(promemoria(page)).toHaveCount(0);
   await expect(page.locator("main")).not.toContainText(/Solo carta, niente|Pagamento solo|Domani/);
-  // 26/12: nessun promemoria, tre voli invariati
+  // 26/12: tre voli invariati
   await page.goto("/giorni/2026-12-26");
-  await expect(promemoria(page)).toHaveCount(0);
   const voli = itinerary.days[0].activities.filter((a) => a.tipo === "volo");
   expect(voli).toHaveLength(3);
   for (const v of voli) await expect(page.locator("main").getByText(v.titolo).first()).toBeAttached();
@@ -200,7 +205,7 @@ test("TC-35 — solo carta e casi senza avviso", async ({ page }) => {
 // ---------------------------------------------------------------- TC-37
 test("TC-37 — avvisi offline", async ({ page, context, isMobile }) => {
   test.setTimeout(90_000); // networkidle su /mappa aspetta le tile OSM
-  const pagine = ["/giorni/2026-12-27", "/giorni/2026-12-28", "/giorni", "/mappa"];
+  const pagine = ["/giorni/2026-12-26", "/giorni/2026-12-27", "/giorni/2026-12-28", "/giorni", "/mappa"];
   const online: Record<string, string> = {};
   for (const u of pagine) {
     await page.goto(u);
@@ -215,7 +220,7 @@ test("TC-37 — avvisi offline", async ({ page, context, isMobile }) => {
     await context.setOffline(true);
     await page.waitForTimeout(u === "/mappa" ? 2500 : 300);
     const t = await page.locator("main").innerText();
-    const ok = u === "/mappa" ? t.includes("Solo contanti US$197,10") : t === online[u];
+    const ok = u === "/mappa" ? t.includes("Solo contanti US$242,30") : t === online[u];
     esiti.push(`A ${u}: ${ok ? "ok" : "DIVERSO"}`);
     expect.soft(ok, `A ${u}`).toBe(true);
     await context.setOffline(false);
@@ -230,7 +235,7 @@ test("TC-37 — avvisi offline", async ({ page, context, isMobile }) => {
   const giorniOk = page.url().endsWith("/giorni") && (await page.locator("main").innerText()) === online["/giorni"];
   esiti.push(`B /giorni: ${giorniOk ? "ok" : page.url()}`);
   expect.soft(giorniOk, "B /giorni offline").toBe(true);
-  for (const [n, d] of [[2, "2026-12-27"], [3, "2026-12-28"]] as const) {
+  for (const [n, d] of [[1, "2026-12-26"], [2, "2026-12-27"], [3, "2026-12-28"]] as const) {
     if (!page.url().endsWith("/giorni")) break;
     await page.getByRole("link", { name: new RegExp(`^Giorno ${n}, `) }).click();
     await page.waitForTimeout(1500);
@@ -244,14 +249,14 @@ test("TC-37 — avvisi offline", async ({ page, context, isMobile }) => {
     await nav.getByRole("link", { name: "Mappa" }).click();
     await page.waitForTimeout(3000);
     const t = await page.locator("main").innerText().catch(() => "");
-    const ok = page.url().endsWith("/mappa") && t.includes("Solo contanti US$197,10");
+    const ok = page.url().endsWith("/mappa") && t.includes("Solo contanti US$242,30");
     esiti.push(`B /mappa: ${ok ? "ok" : page.url()}`);
     expect.soft(ok, "B /mappa offline").toBe(true);
     if (ok) {
       const m = page.getByRole("button", { name: /^Giorno \d+, Bahía Drake: mostra/ });
       if (await m.count()) {
         await m.focus();
-        await expect.soft(page.locator("#card-tappa")).toContainText("Solo contanti US$197,10");
+        await expect.soft(page.locator("#card-tappa")).toContainText("Solo contanti US$242,30");
       }
       await shot(page, "TC-37-mappa-offline");
     }
@@ -264,11 +269,11 @@ test.describe(() => {
 test("TC-38 — avvisi senza dati sensibili (solo asserzioni)", async ({ page }) => {
   const rif = itinerary.lodgings.map((l) => l.riferimentoPrenotazione).filter(Boolean) as string[];
   const nomi = ["Balboni", "Govoni", "Bretta", "Sambri", "Nicola", "Federico", "Valeria", "Giulia"];
-  const vietati = [...rif, ...rif.map((r) => r.replace(/\D/g, "")), ...nomi];
+  const vietati = [...rif, ...rif.map((r) => r.replace(/\D/g, "")).filter(Boolean), ...nomi];
   const controlla = async (loc: Locator, dove: string) => {
     for (const t of await loc.allInnerTexts()) for (const v of vietati) expect(t, `${dove}: ${v}`).not.toContain(v);
   };
-  for (const d of ["2026-12-27", "2026-12-28", "2026-12-31", "2027-01-08"]) {
+  for (const d of ["2026-12-26", "2026-12-27", "2026-12-28", "2026-12-31", "2027-01-08"]) {
     await page.goto(`/giorni/${d}`);
     await controlla(promemoria(page), `${d} promemoria`);
     await controlla(pern(page).locator("h2 + div.rounded-md"), `${d} avviso`);
@@ -288,11 +293,13 @@ test("TC-38 — avvisi senza dati sensibili (solo asserzioni)", async ({ page })
 // ---------------------------------------------------------------- TC-39
 test("TC-39 — leggibile senza colore (grayscale + forced-colors)", async ({ page }) => {
   const attesi: Record<string, { sel: (p: Page) => Locator; testo: RegExp; icona: string }[]> = {
-    "2026-12-27": [{ sel: promemoria, testo: /^Domani serve contante/, icona: "calendar-clock" }],
+    "2026-12-26": [
+      { sel: promemoria, testo: /^Domani serve contante/, icona: "calendar-clock" },
+      { sel: primoInPern, testo: /^Solo carta, niente contanti/, icona: "credit-card" },
+    ],
+    "2026-12-27": [{ sel: primoInPern, testo: /^Pagamento solo in contanti/, icona: "banknote" }],
     "2026-12-28": [{ sel: primoInPern, testo: /^Pagamento solo in contanti/, icona: "banknote" }],
-    "2026-12-31": [{ sel: primoInPern, testo: /^Deposito in contanti/, icona: "banknote" }],
-    "2027-01-08": [{ sel: primoInPern, testo: /^Pagamento in contanti \(USD\) o PayPal/, icona: "banknote" }],
-    "2026-12-26": [{ sel: primoInPern, testo: /^Solo carta, niente contanti/, icona: "credit-card" }],
+    "2027-01-08": [{ sel: primoInPern, testo: /^Solo carta, niente contanti/, icona: "credit-card" }],
   };
   for (const fc of ["none", "active"] as const) {
     await page.emulateMedia({ forcedColors: fc });
@@ -320,11 +327,11 @@ test("TC-39 — leggibile senza colore (grayscale + forced-colors)", async ({ pa
   await page.emulateMedia({ forcedColors: "none" });
   await page.goto("/giorni");
   await page.addStyleTag({ content: "html{filter:grayscale(1)}" });
-  const p3 = riga(scheda(page, 3), "Pernottamento");
-  await expect(p3.locator("svg.lucide-banknote")).toHaveCount(1);
-  await expect(p3).toContainText("Confermato");
-  await scheda(page, 3).scrollIntoViewIfNeeded();
-  await shot(page, "TC-39-mono-scheda-28-12");
+  const p2 = riga(scheda(page, 2), "Pernottamento");
+  await expect(p2.locator("svg.lucide-banknote")).toHaveCount(1);
+  await expect(p2).toContainText("Confermato");
+  await scheda(page, 2).scrollIntoViewIfNeeded();
+  await shot(page, "TC-39-mono-scheda-27-12");
 });
 
 // ---------------------------------------------------------------- TC-45
@@ -332,17 +339,16 @@ const verificaContanti = async (page: Page) => {
   const s = contanti(page);
   await expect(s).toBeVisible();
   const t = (await s.innerText()).replace(/\s+/g, " ");
-  expect(t).toContain("Totale contanti US$408,35");
-  expect(t).toContain("di cui US$70 deposito, restituito al check-out");
-  expect(t).toContain("di cui US$141,25 pagabili con PayPal");
+  // Unico pernottamento con contanti: lod-drake (US$242,30, check-in 27/12). Nessun deposito né PayPal.
+  expect(t).toContain("Totale contanti US$242,30");
+  expect(t).not.toContain("di cui");
   const righe = await s.locator("li").allInnerTexts();
   expect(righe.map((r) => r.replace(/\s+/g, " ").trim())).toEqual([
-    "lun 28/12/2026 Cabañas Tico Gringo US$197,10 solo contanti",
-    "gio 31/12/2026 Nani House US$70 deposito, restituito al check-out",
-    "ven 08/01/2027 3 Min from SJO airport Kaeli US$141,25 contanti o PayPal",
+    "dom 27/12/2026 Cabañas Tico Gringo US$242,30 solo contanti",
   ]);
-  for (const id of ["lod-sjo-1", "lod-dominicalito", "lod-monteverde", "lod-bajos-del-toro", "lod-curubande"])
-    expect(t).not.toContain(lod(id).nome);
+  // nessuna struttura "solo carta" o senza pagamento
+  for (const l of itinerary.lodgings.filter((x) => !x.pagamento || x.pagamento.tipo === "solo_carta"))
+    expect(t).not.toContain(l.nome);
   // ultima sezione della pagina
   const ultimo = await page.locator("main section").last().getAttribute("aria-labelledby");
   expect(ultimo).toBe("h-contanti");
@@ -390,24 +396,24 @@ test.describe("TC-36 — importo mancante (fixture)", () => {
   const base = process.env.UAT_FX36_URL;
   test.skip(!base, "fixture TC-36 non disponibile");
   test("importo da confermare ovunque, nessun importo inventato", async ({ page }) => {
-    await page.goto(`${base}/giorni/2026-12-30`);
-    await expect(promemoria(page)).toContainText("Domani serve contante: deposito per Nani House, importo da confermare");
-    await page.goto(`${base}/giorni/2026-12-31`);
-    await expect(primoInPern(page)).toContainText("Deposito in contanti: importo da confermare — restituito al check-out");
-    await shot(page, "TC-36-31-12");
+    // Fixture: copia dell'app con `importo` tolto da lod-drake.pagamento (unico con contanti).
+    // Testi attesi derivati da src/lib/pagamento.ts (testoPromemoria/testoAvviso/testoChip*).
+    await page.goto(`${base}/giorni/2026-12-26`);
+    await expect(promemoria(page)).toContainText("Domani serve contante per Cabañas Tico Gringo: importo da confermare");
+    await page.goto(`${base}/giorni/2026-12-27`);
+    await expect(primoInPern(page)).toContainText("Pagamento solo in contanti: importo da confermare");
+    await shot(page, "TC-36-27-12");
     await page.goto(`${base}/giorni`);
-    await expect(riga(scheda(page, 6), "Pernottamento")).toContainText("Deposito contanti — importo da confermare");
-    await expect(riga(scheda(page, 5), "Promemoria")).toContainText("importo da confermare");
-    await expect(page.locator("main")).not.toContainText(/US\$0\b|US\$70/);
+    await expect(riga(scheda(page, 2), "Pernottamento")).toContainText("Solo contanti — importo da confermare");
+    await expect(riga(scheda(page, 1), "Promemoria")).toContainText("importo da confermare");
+    await expect(page.locator("main")).not.toContainText(/US\$242/);
     await page.goto(`${base}/info`);
     const s = contanti(page);
     const t = (await s.innerText()).replace(/\s+/g, " ");
-    expect(t).toContain("almeno US$338,35");
     expect(t).toContain("1 importo da confermare");
-    expect(t).not.toMatch(/di cui [^ ]+ deposito/);
-    expect(t).toContain("di cui US$141,25 pagabili con PayPal");
-    await expect(s.locator("li").filter({ hasText: "Nani House" })).toContainText("importo da confermare");
-    expect(t).not.toMatch(/US\$0\b|US\$70/);
+    expect(t).not.toContain("di cui");
+    await expect(s.locator("li").filter({ hasText: "Cabañas Tico Gringo" })).toContainText("importo da confermare");
+    expect(t).not.toMatch(/US\$242/);
     await shot(s, "TC-36-info-contanti");
   });
 });
@@ -490,7 +496,12 @@ test("TC-60 — avvisi a 360px: nessuno scroll orizzontale, chip su una riga", a
     await noScroll(page);
   }
   await page.goto("/giorni");
-  const chip = riga(scheda(page, 14), "Pernottamento").locator("span.rounded-full", { hasText: "PayPal" });
-  const h = await chip.evaluate((e) => e.getBoundingClientRect().height);
-  expect(h, "chip 'Contanti o PayPal US$141,25' su una riga").toBeLessThan(30);
+  for (const [n, etichetta, testo] of [
+    [2, "Pernottamento", "Solo contanti US$242,30"],
+    [1, "Promemoria", "Domani: contanti US$242,30"],
+  ] as const) {
+    const chip = riga(scheda(page, n), etichetta).locator("span.rounded-full", { hasText: testo });
+    const h = await chip.evaluate((e) => e.getBoundingClientRect().height);
+    expect(h, `chip '${testo}' su una riga`).toBeLessThan(30);
+  }
 });
